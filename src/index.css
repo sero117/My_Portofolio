@@ -30,7 +30,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
   }
   body {
     @apply antialiased;

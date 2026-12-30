@@ -4,15 +4,14 @@ import { Navbar } from './components/Navbar'
 import { About } from './components/About'
 import { MobileSection } from './components/MobileSection'
 import { WebSection } from './components/WebSection'
-import { DataSection } from './components/DataSection'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { Hero3D } from './components/Hero3D'
 import { ArrowDown, Download, Eye, MapPin } from 'lucide-react'
 
 const stats = [
-  { value: '9+', label: 'Projects Delivered' },
-  { value: '3', label: 'Specializations' },
+  { value: '5+', label: 'Projects Delivered' },
+  { value: '2', label: 'Specializations' },
   { value: '2+', label: 'Years Experience' },
 ]
 
@@ -77,7 +76,7 @@ export default function App() {
                   transition={{ delay: 0.3, duration: 0.7 }}
                   className="text-xl sm:text-2xl font-semibold text-gradient-violet mb-5"
                 >
-                  Full Stack Developer & Data Analyst
+                  Frontend Developer & Mobile Developer
                 </motion.div>
 
                 {/* Description */}
@@ -88,8 +87,8 @@ export default function App() {
                   className="text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-4"
                   style={{ color: 'var(--text-secondary)' }}
                 >
-                  I build high-performance mobile apps, modern web platforms, and data-driven dashboards
-                  that help businesses grow and make smarter decisions.
+                  I build responsive web experiences and high-performance mobile apps
+                  with clean interfaces, smooth interactions, and maintainable code.
                 </motion.p>
 
                 {/* Location */}
@@ -194,8 +193,8 @@ export default function App() {
                     {[
                       { label: '⚡ Flutter', color: '#67e8f9' },
                       { label: '⚛ React',   color: '#93c5fd' },
-                      { label: '🐍 Python',  color: '#fcd34d' },
-                      { label: '📊 Power BI',color: '#f9a8d4' },
+                      { label: '🟦 Dart',    color: '#93c5fd' },
+                      { label: '◻️ TypeScript', color: '#67e8f9' },
                       { label: '🟢 Node.js', color: '#86efac' },
                     ].map(sk => (
                       <span key={sk.label} className="text-[11px] px-2.5 py-1 rounded-lg font-semibold"
@@ -206,11 +205,10 @@ export default function App() {
                   </div>
 
                   {/* Quick nav */}
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 gap-2">
                     {[
                       { icon: '📱', label: 'Mobile', sub: '2 Apps',  href: '#mobile', bg: 'rgba(52,211,153,0.12)',  border: 'rgba(52,211,153,0.25)'  },
                       { icon: '🌐', label: 'Web',    sub: '3 Sites', href: '#web',    bg: 'rgba(139,92,246,0.12)', border: 'rgba(139,92,246,0.25)'  },
-                      { icon: '📊', label: 'Data',   sub: '4 Dash',  href: '#data',   bg: 'rgba(251,191,36,0.12)', border: 'rgba(251,191,36,0.25)'  },
                     ].map(s => (
                       <a key={s.label} href={s.href}
                         className="flex flex-col items-center gap-0.5 py-2.5 rounded-xl text-center transition-opacity hover:opacity-80"
@@ -246,7 +244,6 @@ export default function App() {
         <About />
         <MobileSection />
         <WebSection />
-        <DataSection />
         <Contact />
       </main>
 

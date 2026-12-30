@@ -2,12 +2,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect, useRef } from 'react'
 
 // ─── Static data ──────────────────────────────────────────────────────────────
-const SKILLS = ['Flutter', 'React', 'Node.js', 'Python', 'Power BI']
+const SKILLS = ['Flutter', 'React', 'Dart', 'TypeScript', 'Node.js']
 
 const SECTIONS = [
   { icon: '📱', label: 'Mobile Apps', href: '#mobile' },
   { icon: '🌐', label: 'Web Dev',     href: '#web'    },
-  { icon: '📊', label: 'Data',        href: '#data'   },
 ]
 
 const PARTICLES = [
@@ -254,7 +253,7 @@ export function Hero3D() {
                             </div>
                             <div>
                               <div className="text-[8.5px] font-black text-white leading-none">Sarah Salem</div>
-                              <div className="text-[6.5px] text-slate-400 leading-none mt-[2px]">Full Stack Dev & Data Analyst</div>
+                              <div className="text-[6.5px] text-slate-400 leading-none mt-[2px]">Frontend & Mobile Developer</div>
                             </div>
                           </div>
                           <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.25)' }}>
@@ -290,8 +289,8 @@ export function Hero3D() {
                           {[
                             { label: '⚡ Flutter', color: '#67e8f9' },
                             { label: '⚛ React',   color: '#93c5fd' },
-                            { label: '🐍 Python',  color: '#fcd34d' },
-                            { label: '📊 Power BI',color: '#f9a8d4' },
+                            { label: '🟦 Dart',     color: '#93c5fd' },
+                            { label: 'TS',          color: '#67e8f9' },
                             { label: '🟢 Node.js', color: '#86efac' },
                           ].map((sk, i) => (
                             <motion.span
@@ -310,11 +309,10 @@ export function Hero3D() {
                         <div className="h-px" style={{ background: 'rgba(255,255,255,0.06)' }} />
 
                         {/* ── Section cards ── */}
-                        <div className="grid grid-cols-3 gap-1 flex-1">
+                        <div className="grid grid-cols-2 gap-1 flex-1">
                           {[
                             { icon: '📱', label: 'Mobile', sub: '2 Apps',  href: '#mobile', c: 'rgba(52,211,153,0.15)',  b: 'rgba(52,211,153,0.25)'  },
                             { icon: '🌐', label: 'Web',    sub: '3 Sites', href: '#web',    c: 'rgba(139,92,246,0.15)', b: 'rgba(139,92,246,0.25)'  },
-                            { icon: '📊', label: 'Data',   sub: '4 Dash',  href: '#data',   c: 'rgba(251,191,36,0.15)', b: 'rgba(251,191,36,0.25)'  },
                           ].map((sec, i) => (
                             <motion.a
                               key={sec.label}
@@ -424,7 +422,7 @@ export function Hero3D() {
         </div>
       </motion.div>
 
-      {/* Badge — Power BI */}
+      {/* Badge — React */}
       <motion.div
         className="absolute -right-12 top-24 backdrop-blur-md rounded-xl px-3 py-2 shadow-xl hidden lg:flex items-center gap-2"
         style={{ background: 'rgba(13,21,53,0.9)', border: '1px solid rgba(6,182,212,0.3)' }}
@@ -432,10 +430,10 @@ export function Hero3D() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.6, duration: 0.6 }}
       >
-        <div className="w-6 h-6 rounded-lg flex items-center justify-center text-sm" style={{ background: 'rgba(6,182,212,0.15)' }}>📊</div>
+        <div className="w-6 h-6 rounded-lg flex items-center justify-center text-sm" style={{ background: 'rgba(6,182,212,0.15)' }}>⚛</div>
         <div>
-          <div className="text-[10px] font-bold text-white leading-none">Power BI</div>
-          <div className="text-[9px] text-slate-500">Data Analyst</div>
+          <div className="text-[10px] font-bold text-white leading-none">React</div>
+          <div className="text-[9px] text-slate-500">Frontend Dev</div>
         </div>
       </motion.div>
 

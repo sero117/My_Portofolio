@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import {
-  GraduationCap, Award, Smartphone, Globe, BarChart3,
+  GraduationCap, Award, Smartphone, Globe,
   Languages, MapPin, CheckCircle2, Cpu, Code2
 } from 'lucide-react'
 
@@ -16,12 +16,6 @@ const skillCategories = [
     color: 'violet',
     icon: Globe,
     skills: ['React.js', 'Node.js', 'JavaScript', 'HTML5 / CSS3', 'Tailwind CSS', 'REST APIs'],
-  },
-  {
-    label: 'Data Analysis',
-    color: 'amber',
-    icon: BarChart3,
-    skills: ['Python', 'Pandas', 'Power BI', 'Looker Studio', 'Matplotlib', 'Excel', 'SQL'],
   },
   {
     label: 'AI & Dev Tools',
@@ -68,8 +62,8 @@ export function About() {
           </div>
           <h2 className="section-header text-gradient-violet mb-5">About Me</h2>
           <p className="text-lg max-w-2xl mx-auto leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Passionate software engineer with expertise across mobile development, web engineering,
-            and data analytics — delivering clean, scalable solutions that create real business impact.
+            Frontend and mobile developer creating polished interfaces,
+            responsive web applications, and cross-platform mobile experiences.
           </p>
         </motion.div>
 
@@ -107,10 +101,9 @@ export function About() {
                   Professional Summary
                 </h3>
                 <p className="leading-relaxed text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>
-                  I'm a full-stack software engineer and certified data analyst, currently seeking
-                  new opportunities. I specialize in building cross-platform mobile apps with Flutter,
-                  scalable web applications with React & Node.js, and turning complex data into clear business insights
-                  using Python, Power BI, and Looker Studio.
+                  I'm a frontend and mobile developer focused on building intuitive
+                  cross-platform experiences. I specialize in Flutter for mobile apps
+                  and React for modern, responsive web applications.
                 </p>
                 <p className="leading-relaxed text-sm" style={{ color: 'var(--text-muted)' }}>
                   I have a strong problem-solving mindset and I'm passionate about writing clean, maintainable code.
@@ -193,10 +186,10 @@ export function About() {
               <Award className="w-6 h-6 text-white" />
             </div>
             <div>
-              <div className="text-xs font-semibold tracking-widest uppercase mb-1 text-amber-600 dark:text-amber-400">Certification</div>
-              <h3 className="text-lg font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>Professional Data Analyst</h3>
-              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Python · Power BI · Looker Studio</p>
-              <p className="text-xs mt-1.5" style={{ color: 'var(--text-muted)' }}>Certified in transforming raw data into actionable business insights</p>
+              <div className="text-xs font-semibold tracking-widest uppercase mb-1 text-amber-600 dark:text-amber-400">Specialization</div>
+              <h3 className="text-lg font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>Mobile & Frontend Development</h3>
+              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Flutter · React · JavaScript</p>
+              <p className="text-xs mt-1.5" style={{ color: 'var(--text-muted)' }}>Focused on responsive interfaces and polished user experiences</p>
             </div>
           </motion.div>
         </div>
@@ -206,7 +199,7 @@ export function About() {
           <h3 className="text-xs font-bold tracking-widest uppercase text-center mb-6" style={{ color: 'var(--text-muted)' }}>
             Technical Skills
           </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {skillCategories.map((cat, ci) => (
               <motion.div
                 key={cat.label}

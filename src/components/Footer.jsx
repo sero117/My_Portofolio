@@ -5,7 +5,6 @@ const navLinks = [
   { href: '#about', label: 'About' },
   { href: '#mobile', label: 'Mobile Apps' },
   { href: '#web', label: 'Web Projects' },
-  { href: '#data', label: 'Data Analysis' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -16,7 +15,7 @@ const socials = [
   { href: 'https://wa.me/963998740489', icon: MessageCircle, label: 'WhatsApp' },
 ]
 
-const skills = ['Flutter', 'Dart', 'React', 'Node.js', 'Python', 'Power BI', 'Looker Studio', 'Tailwind CSS']
+const skills = ['Flutter', 'Dart', 'React', 'JavaScript', 'TypeScript', 'Node.js', 'Tailwind CSS', 'Git']
 
 export function Footer() {
   return (
@@ -44,7 +43,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--text-muted)' }}>
-              Full Stack Developer & Data Analyst, building impactful digital solutions
+              Frontend and mobile developer, building polished digital experiences
               and open to opportunities worldwide.
             </p>
             <div className="flex gap-2">
@@ -95,7 +94,7 @@ export function Footer() {
             © 2026 Sarah Salem — All rights reserved
           </p>
           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            Full Stack Developer & Data Analyst
+            Frontend Developer & Mobile Developer
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
