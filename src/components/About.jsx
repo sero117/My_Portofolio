@@ -165,7 +165,7 @@ export function About({ language = 'en' }) {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-500" />
-                  {ar ? 'فرص حول العالم' : 'Worldwide Opportunities'}
+                  {ar ? 'فرص عمل متنوعة' : 'Job Opportunities'}
                 </div>
               </div>
             </div>

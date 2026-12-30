@@ -39,7 +39,7 @@ export function Footer({ language = 'en' }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="grid md:grid-cols-3 gap-10 mb-12"
+          className={`grid md:grid-cols-3 gap-10 mb-12 ${ar ? 'text-right' : 'text-left'}`}
         >
           {/* Brand */}
           <div>
@@ -48,13 +48,13 @@ export function Footer({ language = 'en' }) {
                 S
               </div>
               <span className="text-xl font-black" style={{ color: 'var(--text-primary)' }}>
-                Sarah<span className="text-[#8a6529]">.</span>
+                Sarah<span className="text-[var(--text-primary)]">.</span>
               </span>
             </div>
             <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--text-muted)' }}>
               {ar
-                ? 'مطورة واجهات أمامية وموبايل، أبني تجارب رقمية مصقولة ومفتوحة لفرص العمل حول العالم.'
-                : 'Frontend and mobile developer, building polished digital experiences and open to opportunities worldwide.'}
+                ? 'مطورة واجهات أمامية وموبايل، أبني تجارب رقمية مصقولة ومتاحة لفرص العمل.'
+                : 'Frontend and mobile developer, building polished digital experiences and open to opportunities.'}
             </p>
             <div className="flex gap-2">
               {socials.map(({ href, icon: Icon, label }) => (

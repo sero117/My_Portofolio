@@ -65,7 +65,7 @@ export function Contact({ language = 'en' }) {
           <div className="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-full border text-sm font-medium text-[#7c5a22] dark:text-[#d8b66f]"
             style={{ background: 'rgba(124,90,34,0.08)', borderColor: 'rgba(180,147,86,0.35)' }}>
             <span className="w-2 h-2 rounded-full bg-[#9a742e] animate-pulse" />
-            {ar ? 'متاحة للعمل — فرص حول العالم' : 'Open to Work — Worldwide Opportunities'}
+            {ar ? 'متاحة للعمل' : 'Open to Work'}
             <Sparkles className="w-3.5 h-3.5" />
           </div>
         </motion.div>

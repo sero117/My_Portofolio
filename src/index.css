@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+html[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] body,
+html[dir="rtl"] main,
+html[dir="rtl"] section {
+  text-align: right;
+}
+
+html[dir="rtl"] .text-center {
+  text-align: center;
+}
+
 /* ── CSS Variables ── */
 :root {
   --bg-primary:   #f4f3ef;
