@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect } from 'react'
-import { Globe, Github, ExternalLink, Server, ShoppingCart, Gamepad2, Home, Layout, Database, Code, Palette, Shield, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Globe, Github, ExternalLink, Server, ShoppingCart, Gamepad2, Home, Layout, Database, Code, Palette, Shield, ChevronLeft, ChevronRight, Users } from 'lucide-react'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -182,18 +182,18 @@ const projects = [
     subtitle: 'Human Resources Management',
     website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/kawader',
     github: 'https://github.com/sero117',
-    accentColor: 'violet',
-    browserClass: 'bg-violet-500/70 dark:bg-violet-500/40',
+    accentColor: 'gold',
+    browserClass: 'bg-[#9a742e]/70 dark:bg-[#9a742e]/40',
     browserUrl: 'kawader',
     images: PHARMACY_IMAGES,
     icon: '👥',
     features: [
-      { icon: Globe,        label: 'React.js',       desc: 'Modern SPA with hooks'        },
-      { icon: Server,       label: 'Node.js',         desc: 'RESTful backend API'          },
-      { icon: ShoppingCart, label: 'E-Commerce',      desc: 'Cart & secure checkout'       },
-      { icon: Shield,       label: 'Secure Checkout', desc: 'Protected payment flow'       },
+      { icon: Globe,        label: 'Angular',             desc: 'Web management interface' },
+      { icon: Server,       label: '.NET',                desc: 'Secure backend APIs'       },
+      { icon: Users,        label: 'HR Management',       desc: 'Employees and attendance'  },
+      { icon: Shield,       label: 'Fingerprint',          desc: 'Protected device integration' },
     ],
-    tech: ['React', 'Node.js', 'Tailwind CSS', 'REST API'],
+    tech: ['Angular', '.NET', 'SQL Server', 'REST API'],
     description: 'A human resources platform connected to fingerprint devices for secure employee attendance and workforce management.',
   },
   {
@@ -202,18 +202,18 @@ const projects = [
     subtitle: 'School Management Platform',
     website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/school',
     github: 'https://github.com/sero117',
-    accentColor: 'cyan',
-    browserClass: 'bg-cyan-500/70 dark:bg-cyan-500/40',
+    accentColor: 'gold',
+    browserClass: 'bg-[#9a742e]/70 dark:bg-[#9a742e]/40',
     browserUrl: 'school-parents-platform',
     images: SCHOOL_IMAGES,
     icon: '🎓',
     features: [
-      { icon: Code,     label: 'Vanilla JS',   desc: 'Pure JavaScript, no framework' },
-      { icon: Layout,   label: 'CSS3',         desc: 'Modern animations & layout'    },
-      { icon: Gamepad2, label: 'Game Catalog', desc: 'Browse & filter games'         },
-      { icon: Database, label: 'Local Storage',desc: 'Persistent cart state'         },
+      { icon: Code,     label: 'Angular',          desc: 'Web management interface' },
+      { icon: Server,   label: '.NET',             desc: 'Secure backend APIs'      },
+      { icon: Layout,   label: 'Responsive UI',    desc: 'Modern parent experience' },
+      { icon: Database, label: 'SQL Server',        desc: 'Student and grade data'   },
     ],
-    tech: ['React', 'Flutter', 'REST API', 'Firebase'],
+    tech: ['Angular', '.NET', 'SQL Server', 'Flutter', 'Firebase'],
     description: 'A school platform that keeps parents informed and manages student entry, grades, promotion decisions, and publication safely.',
   },
   {
@@ -222,26 +222,24 @@ const projects = [
     subtitle: 'Public Transport Application',
     website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/wassilni',
     github: 'https://github.com/sero117',
-    accentColor: 'emerald',
-    browserClass: 'bg-emerald-500/70 dark:bg-emerald-500/40',
+    accentColor: 'gold',
+    browserClass: 'bg-[#9a742e]/70 dark:bg-[#9a742e]/40',
     browserUrl: 'wassilni',
     images: WASELNI_IMAGES,
     icon: '🚌',
     features: [
-      { icon: Home,     label: 'Property Listings', desc: 'Houses & apartments'    },
-      { icon: Layout,   label: 'Responsive UI',     desc: 'Mobile-first design'    },
-      { icon: Database, label: 'REST APIs',         desc: 'Dynamic property data'  },
-      { icon: Palette,  label: 'Clean UI',          desc: 'Modern interface'       },
+      { icon: Home,     label: 'Angular',        desc: 'Web admin interface'   },
+      { icon: Layout,   label: '.NET',           desc: 'Secure backend APIs'   },
+      { icon: Database, label: 'SQL Server',     desc: 'Trips and route data'  },
+      { icon: Palette,  label: 'Flutter',        desc: 'Cross-platform mobile' },
     ],
-    tech: ['Flutter', 'Angular', 'REST API', 'Maps', 'Real-time'],
+    tech: ['Flutter', 'Angular', '.NET', 'SQL Server', 'Real-time'],
     description: 'A public transport app that helps citizens track buses, view routes and locations, and receive accurate trip updates.',
   },
 ]
 
 const iconTextColor = {
-  violet:  'text-violet-600 dark:text-violet-400',
-  cyan:    'text-cyan-600 dark:text-cyan-400',
-  emerald: 'text-emerald-600 dark:text-emerald-400',
+  gold: 'text-[#7c5a22] dark:text-[#d2b66f]',
 }
 
 // ── Section ────────────────────────────────────────────────────────────────────

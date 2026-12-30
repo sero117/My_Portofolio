@@ -42,9 +42,9 @@ function Key({ idx, width, litKeys }) {
       className="h-[9px] rounded-[3px] transition-colors duration-150"
       style={{
         width,
-        background: lit ? 'rgba(167,139,250,0.55)' : 'rgba(255,255,255,0.055)',
-        border: `1px solid ${lit ? 'rgba(167,139,250,0.65)' : 'rgba(255,255,255,0.04)'}`,
-        boxShadow: lit ? '0 0 7px 1px rgba(167,139,250,0.45)' : 'none',
+        background: lit ? 'rgba(205,170,102,0.55)' : 'rgba(255,255,255,0.055)',
+        border: `1px solid ${lit ? 'rgba(205,170,102,0.65)' : 'rgba(255,255,255,0.04)'}`,
+        boxShadow: lit ? '0 0 7px 1px rgba(205,170,102,0.45)' : 'none',
       }}
     />
   )
@@ -57,7 +57,7 @@ export function Hero3D() {
   const [powerFlash, setPowerFlash] = useState(false)
   const [litKeys,    setLitKeys]    = useState(() => new Set())
   const prevOpen = useRef(false)
-  const FULL_URL = 'sarah.portfolio.dev'
+  const FULL_URL = 'sero117.github.io/My_Portofolio'
 
   // Address-bar typewriter
   useEffect(() => {
@@ -110,7 +110,7 @@ export function Hero3D() {
             width: p.s, height: p.s,
             left: `calc(50% + ${p.x}px)`,
             top:  `calc(50% + ${p.y}px)`,
-            background: i % 3 === 0 ? '#a78bfa' : i % 3 === 1 ? '#22d3ee' : '#f0abfc',
+            background: i % 3 === 0 ? '#b69a61' : i % 3 === 1 ? '#d2bb86' : '#80602a',
           }}
           animate={{ opacity: [0, 0.9, 0], y: [0, -22, 0], scale: [0.5, 1.3, 0.5] }}
           transition={{ delay: p.d, duration: p.t, repeat: Infinity, ease: 'easeInOut' }}
@@ -122,7 +122,7 @@ export function Hero3D() {
         className="absolute inset-0 rounded-3xl -z-10 pointer-events-none"
         animate={{
           boxShadow: isOpen
-            ? '0 0 70px 22px rgba(124,58,237,0.45), 0 0 140px 50px rgba(124,58,237,0.15)'
+            ? '0 0 70px 22px rgba(154,116,46,0.38), 0 0 140px 50px rgba(154,116,46,0.12)'
             : '0 0 20px 5px rgba(124,58,237,0.08)',
         }}
         transition={{ duration: 0.8 }}
@@ -133,7 +133,7 @@ export function Hero3D() {
         className="absolute inset-0 rounded-3xl blur-3xl -z-20 pointer-events-none"
         animate={{
           background: isOpen
-            ? 'radial-gradient(ellipse, rgba(124,58,237,0.45) 0%, transparent 70%)'
+            ? 'radial-gradient(ellipse, rgba(154,116,46,0.38) 0%, transparent 70%)'
             : 'radial-gradient(ellipse, rgba(124,58,237,0.12) 0%, transparent 70%)',
         }}
         transition={{ duration: 0.7 }}
@@ -155,7 +155,7 @@ export function Hero3D() {
             title="Double-click to close the laptop"
           >
             <div
-              className="bg-gradient-to-b from-[#2a2a3e] to-[#1a1a2e] rounded-t-2xl border border-white/15 shadow-2xl overflow-hidden"
+              className="bg-gradient-to-b from-[#5b4a32] to-[#2b2519] rounded-t-2xl border border-[#d0b47a]/25 shadow-2xl overflow-hidden"
               style={{ paddingBottom: '63%', position: 'relative' }}
             >
               <div className="absolute inset-[6px] bg-[#080810] rounded-xl overflow-hidden flex flex-col">
@@ -168,11 +168,11 @@ export function Hero3D() {
                     <div className="w-2 h-2 rounded-full bg-emerald-500/80" />
                   </div>
                   <div className="flex-1 mx-2 h-3.5 rounded-md bg-white/[0.06] border border-white/[0.04] flex items-center px-2 gap-1 overflow-hidden">
-                    <div className="w-1.5 h-1.5 rounded-full bg-violet-400/70 flex-shrink-0" />
-                    <span className="text-[8px] text-violet-300/70 font-mono truncate">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#d2b66f]/80 flex-shrink-0" />
+                    <span className="text-[8px] text-[#d2b66f]/80 font-mono truncate">
                       {isOpen ? typed : ''}
                       {isOpen && typed.length < FULL_URL.length && (
-                        <span className="inline-block w-px h-2 bg-violet-300 ml-px animate-pulse" />
+                        <span className="inline-block w-px h-2 bg-[#d2b66f] ml-px animate-pulse" />
                       )}
                     </span>
                   </div>
@@ -191,7 +191,7 @@ export function Hero3D() {
                         animate={{ opacity: [0, 1, 0.5, 0] }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.45 }}
-                        style={{ background: 'radial-gradient(ellipse, rgba(255,255,255,0.95) 0%, rgba(167,139,250,0.4) 100%)' }}
+                        style={{ background: 'radial-gradient(ellipse, rgba(255,255,255,0.95) 0%, rgba(205,170,102,0.38) 100%)' }}
                       />
                     )}
                   </AnimatePresence>
@@ -207,7 +207,7 @@ export function Hero3D() {
                         transition={{ duration: 0.2 }}
                       >
                         <motion.div
-                          className="w-9 h-9 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-500/50 mb-3"
+                          className="w-9 h-9 rounded-full bg-[#8a6529] flex items-center justify-center shadow-lg shadow-[#8a6529]/50 mb-3"
                           animate={{ opacity: [0.3, 1, 0.3], scale: [0.92, 1.08, 0.92] }}
                           transition={{ repeat: Infinity, duration: 2.6, ease: 'easeInOut' }}
                         >
@@ -230,7 +230,7 @@ export function Hero3D() {
                       <motion.div
                         key="open"
                         className="absolute inset-0 p-2.5 flex flex-col gap-1.5 overflow-hidden"
-                        style={{ background: 'linear-gradient(135deg, #07070f 0%, #0d0d20 50%, #070710 100%)' }}
+                        style={{ background: 'linear-gradient(135deg, #15130e 0%, #211c13 50%, #15130e 100%)' }}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -239,7 +239,7 @@ export function Hero3D() {
                         {/* Scan-line sweep */}
                         <motion.div
                           className="absolute inset-x-0 h-[1.5px] pointer-events-none z-10"
-                          style={{ background: 'linear-gradient(to right, transparent, rgba(167,139,250,0.4), transparent)' }}
+                          style={{ background: 'linear-gradient(to right, transparent, rgba(205,170,102,0.38), transparent)' }}
                           animate={{ top: ['0%', '100%'] }}
                           transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
                         />
@@ -252,7 +252,7 @@ export function Hero3D() {
                           transition={{ delay: 0.33 }}
                         >
                           <div className="flex items-center gap-1.5">
-                            <div className="w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-sm shadow-violet-500/50 flex-shrink-0">
+                            <div className="w-6 h-6 rounded-full bg-[#8a6529] flex items-center justify-center shadow-sm shadow-[#8a6529]/50 flex-shrink-0">
                               <span className="text-white font-black text-[8px]">SS</span>
                             </div>
                             <div>
@@ -273,9 +273,9 @@ export function Hero3D() {
                           animate={{ opacity: 1 }}
                           transition={{ delay: 0.4 }}
                         >
-                          {[['9+', 'Projects'], ['3', 'Specialties'], ['2+', 'Yrs Exp']].map(([v, l], i) => (
+                          {[['5+', 'Projects'], ['2', 'Specialties'], ['2+', 'Yrs Exp']].map(([v, l], i) => (
                             <div key={l} className="text-center py-1 rounded-lg" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                              <div className="text-[9px] font-black" style={{ color: ['#a78bfa', '#67e8f9', '#6ee7b7'][i] }}>{v}</div>
+                              <div className="text-[9px] font-black" style={{ color: ['#d2b66f', '#c49a4d', '#a77a35'][i] }}>{v}</div>
                               <div className="text-[5.5px] text-slate-500 leading-none mt-0.5">{l}</div>
                             </div>
                           ))}
@@ -315,8 +315,8 @@ export function Hero3D() {
                         {/* ── Section cards ── */}
                         <div className="grid grid-cols-2 gap-1 flex-1">
                           {[
-                            { icon: '📱', label: 'Mobile', sub: '2 Apps',  href: '#mobile', c: 'rgba(52,211,153,0.15)',  b: 'rgba(52,211,153,0.25)'  },
-                            { icon: '🌐', label: 'Web',    sub: '3 Sites', href: '#web',    c: 'rgba(139,92,246,0.15)', b: 'rgba(139,92,246,0.25)'  },
+                            { icon: '📱', label: 'Mobile', sub: '2 Apps',  href: '#mobile', c: 'rgba(205,170,102,0.12)', b: 'rgba(205,170,102,0.25)' },
+                            { icon: '🌐', label: 'Web',    sub: '3 Sites', href: '#web',    c: 'rgba(205,170,102,0.12)', b: 'rgba(205,170,102,0.25)' },
                           ].map((sec, i) => (
                             <motion.a
                               key={sec.label}
@@ -341,7 +341,7 @@ export function Hero3D() {
                           href="#contact"
                           onClick={e => e.stopPropagation()}
                           className="flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[7.5px] font-bold text-white cursor-pointer"
-                          style={{ background: 'linear-gradient(135deg, #6d28d9, #9333ea)' }}
+                          style={{ background: 'linear-gradient(135deg, #7c5a22, #9a742e)' }}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ delay: 0.78 }}
@@ -365,10 +365,10 @@ export function Hero3D() {
           </div>
 
           {/* ── Hinge ─────────────────────────────────────────────────────── */}
-          <div className="h-[3px] bg-gradient-to-r from-[#111120] via-[#2a2a40] to-[#111120]" />
+          <div className="h-[3px] bg-gradient-to-r from-[#211c13] via-[#a68a52] to-[#211c13]" />
 
           {/* ── Base ──────────────────────────────────────────────────────── */}
-          <div className="bg-gradient-to-b from-[#1e1e30] to-[#16162a] rounded-b-2xl border border-t-0 border-white/10 shadow-2xl px-3 pt-2.5 pb-3">
+          <div className="bg-gradient-to-b from-[#4a402d] to-[#292318] rounded-b-2xl border border-t-0 border-[#d0b47a]/20 shadow-2xl px-3 pt-2.5 pb-3">
 
             <div className="space-y-1 mb-2">
               {/* Main key rows */}
@@ -429,7 +429,7 @@ export function Hero3D() {
       {/* Badge — React */}
       <motion.div
         className="absolute -right-12 top-24 backdrop-blur-md rounded-xl px-3 py-2 shadow-xl hidden lg:flex items-center gap-2"
-        style={{ background: 'rgba(13,21,53,0.9)', border: '1px solid rgba(6,182,212,0.3)' }}
+        style={{ background: 'rgba(43,37,25,0.95)', border: '1px solid rgba(205,170,102,0.35)' }}
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.6, duration: 0.6 }}

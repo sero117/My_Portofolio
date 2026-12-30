@@ -78,12 +78,12 @@ export function About() {
                 <div className="relative">
                   <div className="w-28 h-28 rounded-2xl overflow-hidden ring-4 ring-violet-500/20 shadow-xl shadow-violet-500/10">
                     <img
-                      src={`${import.meta.env.BASE_URL}images/my_picture.jpg`}
+                      src={`${import.meta.env.BASE_URL}images/my_picture.JPG`}
                       alt="Sarah Salem"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
-                  <div className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-md">
+                  <div className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-[#8a6529] flex items-center justify-center shadow-md">
                     <span className="text-white font-black text-[10px]">S</span>
                   </div>
                 </div>

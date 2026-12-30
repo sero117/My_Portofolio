@@ -99,7 +99,7 @@ export default function App() {
                   className="flex items-center gap-2 text-sm justify-center lg:justify-start mb-8"
                   style={{ color: 'var(--text-muted)' }}
                 >
-                  <MapPin className="w-4 h-4 text-violet-500 flex-shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#8a6529] flex-shrink-0" />
                   <span>Open to <span className="text-violet-600 dark:text-violet-300 font-semibold">Remote & On-site</span> opportunities worldwide</span>
                 </motion.div>
 
@@ -176,7 +176,7 @@ export default function App() {
                         className="w-full h-full object-cover object-top"
                       />
                     </div>
-                    <div className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-md">
+                    <div className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#8a6529] flex items-center justify-center shadow-md">
                       <span className="text-white font-black text-[10px]">S</span>
                     </div>
                   </div>
@@ -236,7 +236,7 @@ export default function App() {
               animate={{ y: [0, 6, 0] }}
               transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
             >
-              <ArrowDown className="w-4 h-4 text-violet-500" />
+              <ArrowDown className="w-4 h-4 text-[#8a6529]" />
             </motion.div>
           </motion.div>
         </section>

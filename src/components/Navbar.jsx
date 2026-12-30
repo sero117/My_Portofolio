@@ -52,7 +52,7 @@ export function Navbar({ darkMode, setDarkMode }) {
         className="fixed top-0 left-0 h-[2px] z-[60] origin-left"
         style={{
           width: `${scrollProgress}%`,
-          background: 'linear-gradient(to right, #7c3aed, #a855f7, #ec4899)',
+          background: 'linear-gradient(to right, #8a6529, #b49356, #71501f)',
         }}
       />
 
@@ -136,7 +136,7 @@ export function Navbar({ darkMode, setDarkMode }) {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
                 className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white shadow-md shadow-violet-500/25 transition-all"
-                style={{ background: 'linear-gradient(135deg, #7c3aed, #9333ea)' }}
+                style={{ background: 'linear-gradient(135deg, #7c5a22, #9a742e)' }}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Hire Me
@@ -200,7 +200,7 @@ export function Navbar({ darkMode, setDarkMode }) {
                 href="#contact"
                 onClick={close}
                 className="flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold text-white"
-                style={{ background: 'linear-gradient(135deg, #7c3aed, #9333ea)' }}
+                style={{ background: 'linear-gradient(135deg, #7c5a22, #9a742e)' }}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Hire Me
