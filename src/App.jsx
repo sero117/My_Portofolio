@@ -9,12 +9,6 @@ import { Footer } from './components/Footer'
 import { Hero3D } from './components/Hero3D'
 import { ArrowDown, Download, Eye, MapPin } from 'lucide-react'
 
-const stats = [
-  { value: '5+', label: 'Projects Delivered' },
-  { value: '2', label: 'Specializations' },
-  { value: '2+', label: 'Years Experience' },
-]
-
 export default function App() {
   const [darkMode, setDarkMode] = useState(false)
   const [language, setLanguage] = useState(() => window.localStorage.getItem('language') || 'en')
@@ -36,6 +30,11 @@ export default function App() {
   }, [language])
 
   const ar = language === 'ar'
+  const stats = [
+    { value: '5+', label: ar ? 'مشروعاً منجزاً' : 'Projects Delivered' },
+    { value: '2', label: ar ? 'تخصصان' : 'Specializations' },
+    { value: '2+', label: ar ? 'سنوات خبرة' : 'Years Experience' },
+  ]
 
   return (
     <div className="min-h-screen overflow-x-hidden">
@@ -166,7 +165,7 @@ export default function App() {
                 transition={{ delay: 0.3, duration: 0.9, ease: 'easeOut' }}
                 className="hidden sm:flex items-center justify-center"
               >
-                <Hero3D />
+                <Hero3D language={language} />
               </motion.div>
 
               {/* Right: mobile profile card — xs only */}
@@ -195,7 +194,7 @@ export default function App() {
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold mb-3"
                     style={{ background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.25)', color: '#34d399' }}>
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Open to Work
+                    {ar ? 'متاح للعمل' : 'Open to Work'}
                   </div>
 
                   {/* Skill tags */}
@@ -217,8 +216,8 @@ export default function App() {
                   {/* Quick nav */}
                   <div className="grid grid-cols-2 gap-2">
                     {[
-                      { icon: '📱', label: 'Mobile', sub: '2 Apps',  href: '#mobile', bg: 'rgba(52,211,153,0.12)',  border: 'rgba(52,211,153,0.25)'  },
-                      { icon: '🌐', label: 'Web',    sub: '3 Sites', href: '#web',    bg: 'rgba(139,92,246,0.12)', border: 'rgba(139,92,246,0.25)'  },
+                      { icon: '📱', label: ar ? 'الموبايل' : 'Mobile', sub: ar ? 'تطبيقان' : '2 Apps',  href: '#mobile', bg: 'rgba(52,211,153,0.12)',  border: 'rgba(52,211,153,0.25)'  },
+                      { icon: '🌐', label: ar ? 'الويب' : 'Web',    sub: ar ? 'ثلاثة مواقع' : '3 Sites', href: '#web',    bg: 'rgba(205,170,102,0.12)', border: 'rgba(205,170,102,0.25)'  },
                     ].map(s => (
                       <a key={s.label} href={s.href}
                         className="flex flex-col items-center gap-0.5 py-2.5 rounded-xl text-center transition-opacity hover:opacity-80"
@@ -241,7 +240,7 @@ export default function App() {
             transition={{ delay: 1.2, duration: 0.6 }}
             className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
           >
-            <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--text-muted)' }}>Scroll Down</span>
+            <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--text-muted)' }}>{ar ? 'مرر للأسفل' : 'Scroll Down'}</span>
             <motion.div
               animate={{ y: [0, 6, 0] }}
               transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
@@ -251,13 +250,13 @@ export default function App() {
           </motion.div>
         </section>
 
-        <About />
-        <MobileSection />
-        <WebSection />
-        <Contact />
+        <About language={language} />
+        <MobileSection language={language} />
+        <WebSection language={language} />
+        <Contact language={language} />
       </main>
 
-      <Footer />
+      <Footer language={language} />
     </div>
   )
 }

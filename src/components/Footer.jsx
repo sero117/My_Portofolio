@@ -17,7 +17,16 @@ const socials = [
 
 const skills = ['Flutter', 'Dart', 'Angular', 'JavaScript', 'TypeScript', 'Node.js', 'Tailwind CSS', 'Git']
 
-export function Footer() {
+export function Footer({ language = 'en' }) {
+  const ar = language === 'ar'
+  const links = ar
+    ? [
+        { href: '#about', label: 'نبذة عني' },
+        { href: '#mobile', label: 'تطبيقات الموبايل' },
+        { href: '#web', label: 'مشاريع الويب' },
+        { href: '#contact', label: 'التواصل' },
+      ]
+    : navLinks
   return (
     <footer className="relative pt-20 pb-8 px-4 overflow-hidden">
       {/* Top border */}
@@ -43,8 +52,9 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--text-muted)' }}>
-              Frontend and mobile developer, building polished digital experiences
-              and open to opportunities worldwide.
+              {ar
+                ? 'مطورة واجهات أمامية وموبايل، أبني تجارب رقمية مصقولة ومفتوحة لفرص العمل حول العالم.'
+                : 'Frontend and mobile developer, building polished digital experiences and open to opportunities worldwide.'}
             </p>
             <div className="flex gap-2">
               {socials.map(({ href, icon: Icon, label }) => (
@@ -52,8 +62,8 @@ export function Footer() {
                   target={href.startsWith('mailto') ? undefined : '_blank'}
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-violet-50 dark:hover:bg-violet-500/15 hover:border-violet-300 dark:hover:border-violet-500/30 flex items-center justify-center transition-all group">
-                  <Icon className="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors" />
+                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-[#7c5a22]/10 hover:border-[#b49356]/40 flex items-center justify-center transition-all group">
+                  <Icon className="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-[#7c5a22] dark:group-hover:text-[#d8b66f] transition-colors" />
                 </a>
               ))}
             </div>
@@ -61,16 +71,16 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h4 className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: 'var(--text-muted)' }}>Navigation</h4>
+            <h4 className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: 'var(--text-muted)' }}>{ar ? 'التنقل' : 'Navigation'}</h4>
             <ul className="space-y-2">
-              {navLinks.map(link => (
+              {links.map(link => (
                 <li key={link.href}>
                   <a href={link.href}
                     className="text-sm flex items-center gap-2 group transition-colors duration-200"
                     style={{ color: 'var(--text-muted)' }}
                   >
-                    <span className="w-3 h-px bg-slate-300 dark:bg-slate-700 group-hover:bg-violet-500 group-hover:w-5 transition-all duration-200" />
-                    <span className="group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors">{link.label}</span>
+                    <span className="w-3 h-px bg-slate-300 dark:bg-slate-700 group-hover:bg-[#8a6529] group-hover:w-5 transition-all duration-200" />
+                    <span className="group-hover:text-[#7c5a22] dark:group-hover:text-[#d8b66f] transition-colors">{link.label}</span>
                   </a>
                 </li>
               ))}
@@ -79,10 +89,10 @@ export function Footer() {
 
           {/* Skills */}
           <div>
-            <h4 className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: 'var(--text-muted)' }}>Tech Stack</h4>
+            <h4 className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: 'var(--text-muted)' }}>{ar ? 'التقنيات' : 'Tech Stack'}</h4>
             <div className="flex flex-wrap gap-1.5">
               {skills.map(skill => (
-                <span key={skill} className="tag-violet text-[11px]">{skill}</span>
+                <span key={skill} className="tag-gold text-[11px]">{skill}</span>
               ))}
             </div>
           </div>
@@ -91,10 +101,10 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-slate-200 dark:border-white/[0.07] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            © 2026 Sarah Salem — All rights reserved
+            © 2026 Sarah Salem — {ar ? 'جميع الحقوق محفوظة' : 'All rights reserved'}
           </p>
           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            Frontend Developer & Mobile Developer
+            {ar ? 'مطورة واجهات أمامية وموبايل' : 'Frontend Developer & Mobile Developer'}
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -102,7 +112,7 @@ export function Footer() {
             style={{ color: 'var(--text-muted)' }}
           >
             <ArrowUp className="w-3.5 h-3.5" />
-            Back to top
+            {ar ? 'العودة للأعلى' : 'Back to top'}
           </button>
         </div>
       </div>

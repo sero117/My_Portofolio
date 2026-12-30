@@ -138,33 +138,6 @@ function BrowserMockup({ accentClass, children }) {
 }
 
 // ── Project data ───────────────────────────────────────────────────────────────
-const PHARMACY_IMAGES = [
-  `${BASE}images/Pharmacy1.png`,
-  `${BASE}images/Pharmacy2.png`,
-  `${BASE}images/pharmacy3.png`,
-  `${BASE}images/Pharmacy4.png`,
-]
-
-const GAMESTORE_IMAGES = [
-  `${BASE}images/game-web1.png`,
-  `${BASE}images/game-web2.png`,
-  `${BASE}images/game-web3.png`,
-  `${BASE}images/game-web4.png`,
-  `${BASE}images/game-web5.png`,
-  `${BASE}images/game-web6.png`,
-  `${BASE}images/game-web8.png`,
-  `${BASE}images/game-web17.png`,
-]
-
-const REALESTATE_IMAGES = [
-  `${BASE}images/Screenshot (484).png`,
-  `${BASE}images/Screenshot (485).png`,
-  `${BASE}images/Screenshot (486).png`,
-  `${BASE}images/Screenshot (487).png`,
-  `${BASE}images/Screenshot (488).png`,
-  `${BASE}images/Screenshot (489).png`,
-]
-
 const SCHOOL_IMAGES = Array.from(
   { length: 12 },
   (_, i) => `${BASE}images/school-${i + 1}.jpg`,
@@ -179,13 +152,15 @@ const projects = [
   {
     id: 'kawader',
     title: 'Kawader',
+    titleAr: 'كوادر',
     subtitle: 'Human Resources Management',
+    subtitleAr: 'نظام إدارة الموارد البشرية',
     website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/kawader',
     github: 'https://github.com/sero117',
     accentColor: 'gold',
     browserClass: 'bg-[#9a742e]/70 dark:bg-[#9a742e]/40',
     browserUrl: 'kawader',
-    images: PHARMACY_IMAGES,
+    images: SCHOOL_IMAGES,
     icon: '👥',
     features: [
       { icon: Globe,        label: 'Angular',             desc: 'Web management interface' },
@@ -195,11 +170,14 @@ const projects = [
     ],
     tech: ['Angular', '.NET', 'SQL Server', 'REST API'],
     description: 'A human resources platform connected to fingerprint devices for secure employee attendance and workforce management.',
+    descriptionAr: 'منصة موارد بشرية متصلة بأجهزة البصمة لإدارة حضور الموظفين وسجلات الموارد البشرية بأمان.',
   },
   {
     id: 'school',
     title: 'School & Parents Platform',
+    titleAr: 'منصة المدرسة وأولياء الأمور',
     subtitle: 'School Management Platform',
+    subtitleAr: 'منصة إدارة مدرسية',
     website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/school',
     github: 'https://github.com/sero117',
     accentColor: 'gold',
@@ -215,11 +193,14 @@ const projects = [
     ],
     tech: ['Angular', '.NET', 'SQL Server', 'Flutter', 'Firebase'],
     description: 'A school platform that keeps parents informed and manages student entry, grades, promotion decisions, and publication safely.',
+    descriptionAr: 'منصة مدرسية تتيح لأولياء الأمور متابعة أبنائهم وتدير تسجيل الطلاب والدرجات وقرارات الترقية والنشر بشكل آمن.',
   },
   {
     id: 'wassilni',
     title: 'Wassilni',
+    titleAr: 'وصلني',
     subtitle: 'Public Transport Application',
+    subtitleAr: 'تطبيق النقل العام',
     website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/wassilni',
     github: 'https://github.com/sero117',
     accentColor: 'gold',
@@ -235,6 +216,7 @@ const projects = [
     ],
     tech: ['Flutter', 'Angular', '.NET', 'SQL Server', 'Real-time'],
     description: 'A public transport app that helps citizens track buses, view routes and locations, and receive accurate trip updates.',
+    descriptionAr: 'تطبيق نقل عام يساعد المستخدمين على تتبع الحافلات وعرض المسارات والمواقع والحصول على تحديثات الرحلات بدقة.',
   },
 ]
 
@@ -243,12 +225,35 @@ const iconTextColor = {
 }
 
 // ── Section ────────────────────────────────────────────────────────────────────
-export function WebSection() {
+export function WebSection({ language = 'en' }) {
+  const ar = language === 'ar'
+  const featureText = (label, desc) => {
+    if (!ar) return [label, desc]
+    const labels = {
+      Angular: 'أنجولار',
+      '.NET': 'دوت نت',
+      'HR Management': 'إدارة الموارد البشرية',
+      Fingerprint: 'البصمة',
+      'Responsive UI': 'واجهة متجاوبة',
+      'SQL Server': 'SQL سيرفر',
+      Flutter: 'فلاتر',
+      'Web management interface': 'واجهة إدارة ويب',
+      'Secure backend APIs': 'واجهات خلفية آمنة',
+      'Employees and attendance': 'الموظفون والحضور',
+      'Protected device integration': 'تكامل أجهزة محمي',
+      'Modern parent experience': 'تجربة حديثة لأولياء الأمور',
+      'Student and grade data': 'بيانات الطلاب والدرجات',
+      'Web admin interface': 'واجهة إدارة ويب',
+      'Trips and route data': 'بيانات الرحلات والمسارات',
+      'Cross-platform mobile': 'تطبيق موبايل متعدد المنصات',
+    }
+    return [labels[label] || label, labels[desc] || desc]
+  }
   return (
     <section id="web" className="py-32 px-4 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-[#060d1f] dark:via-[#0b1225] dark:to-[#060d1f] -z-10" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-400/30 dark:via-violet-500/30 to-transparent" />
-      <div className="absolute right-0 top-40 w-96 h-96 bg-violet-400/6 dark:bg-violet-600/8 rounded-full blur-[120px] -z-10" />
+      <div className="absolute inset-0 bg-[#f4f3ef] dark:bg-[#11100d] -z-10" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#b49356]/30 to-transparent" />
+      <div className="absolute right-0 top-40 w-96 h-96 bg-[#b49356]/6 rounded-full blur-[120px] -z-10" />
 
       <div className="max-w-6xl mx-auto">
         <motion.div
@@ -260,12 +265,13 @@ export function WebSection() {
         >
           <div className="section-label bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/20 text-violet-600 dark:text-violet-400 mb-4">
             <Globe className="w-3.5 h-3.5" />
-            <span>Web Development</span>
+            <span>{ar ? 'تطوير الويب' : 'Web Development'}</span>
           </div>
-          <h2 className="section-header text-gradient-violet mb-4">Web Projects</h2>
+          <h2 className="section-header text-gradient-violet mb-4">{ar ? 'مشاريع الويب' : 'Web Projects'}</h2>
           <p className="max-w-2xl mx-auto text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Crafting scalable, high-performance web applications with modern JavaScript stack —
-            from frontend UIs to full-stack platforms with backend APIs.
+            {ar
+              ? 'بناء تطبيقات ويب قابلة للتوسع وعالية الأداء باستخدام تقنيات Angular و.NET، من الواجهات الحديثة إلى الأنظمة المتكاملة.'
+              : 'Building scalable, high-performance web applications with Angular and .NET, from modern interfaces to complete backend systems.'}
           </p>
         </motion.div>
 
@@ -285,22 +291,27 @@ export function WebSection() {
                 <div className={isReversed ? 'lg:col-start-2' : ''}>
                   <div className="card-glow p-8 rounded-2xl flex flex-col gap-6">
                     <div>
-                      <h3 className={`text-2xl font-black text-gradient-${project.accentColor} mb-1`}>{project.title}</h3>
-                      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{project.subtitle}</p>
+                      <h3 className={`text-2xl font-black text-gradient-${project.accentColor} mb-1 border-l-4 border-[#b49356] pl-4 rtl:border-l-0 rtl:border-r-4 rtl:pr-4 rtl:pl-0`}>
+                        {ar && project.titleAr ? project.titleAr : project.title}
+                      </h3>
+                      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{ar && project.subtitleAr ? project.subtitleAr : project.subtitle}</p>
                     </div>
 
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{project.description}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{ar && project.descriptionAr ? project.descriptionAr : project.description}</p>
 
                     <div className="grid grid-cols-2 gap-3">
-                      {project.features.map((f) => (
+                      {project.features.map((f) => {
+                        const [featureLabel, featureDesc] = featureText(f.label, f.desc)
+                        return (
                         <div key={f.label} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06]">
                           <f.icon className={`w-4 h-4 mt-0.5 flex-shrink-0 ${iconTextColor[project.accentColor]}`} />
                           <div>
-                            <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>{f.label}</div>
-                            <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{f.desc}</div>
+                            <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>{featureLabel}</div>
+                            <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{featureDesc}</div>
                           </div>
                         </div>
-                      ))}
+                        )
+                      })}
                     </div>
 
                     <div className="flex flex-wrap gap-1.5">
@@ -313,12 +324,12 @@ export function WebSection() {
                       <a href={project.github} target="_blank" rel="noopener noreferrer"
                         className="btn-outline py-2.5 text-sm flex-1 justify-center">
                         <Github className="w-4 h-4" />
-                        Source Code
+                        {ar ? 'الكود المصدري' : 'Source Code'}
                       </a>
                       <a href={project.website} target="_blank" rel="noopener noreferrer"
                         className="btn-primary py-2.5 text-sm flex-1 justify-center">
                         <ExternalLink className="w-4 h-4" />
-                        Live Site
+                        {ar ? 'الموقع المباشر' : 'Live Site'}
                       </a>
                     </div>
                   </div>

@@ -156,7 +156,9 @@ const projects = [
   {
     id: 'waselni',
     title: 'Waselni',
+    titleAr: 'وصلني',
     subtitle: 'Transportation & Route Booking',
+    subtitleAr: 'تتبع وسائل النقل وحجز المسارات',
     github: 'https://github.com/wesamkhateeb98-creator/SoftPro.Waselni.Mobile.git',
     gradient: 'bg-gradient-to-br from-emerald-500 to-teal-600',
     accentColor: 'emerald',
@@ -169,11 +171,14 @@ const projects = [
     ],
     tech: ['Flutter', 'Dart', 'GetX', 'Socket.io', 'Dio', 'Google Maps API'],
     description: 'A complete transportation app enabling real-time ride tracking, route booking, and interactive map navigation. Built with clean architecture and reactive state management.',
+    descriptionAr: 'تطبيق نقل متكامل لتتبع الرحلات لحظياً وحجز المسارات والتنقل عبر الخرائط التفاعلية، مبني بمعمارية نظيفة وإدارة حالة تفاعلية.',
   },
   {
     id: 'islamic-school',
     title: 'Islamic School',
+    titleAr: 'مدرسة إسلامية',
     subtitle: 'Educational Management — Flutter Frontend',
+    subtitleAr: 'نظام إدارة تعليمية — واجهة Flutter',
     github: null,
     gradient: 'bg-gradient-to-br from-violet-500 to-indigo-600',
     accentColor: 'violet',
@@ -187,6 +192,7 @@ const projects = [
     ],
     tech: ['Flutter', 'Dart', 'GetX', 'HTTP', 'Charts'],
     description: 'Flutter frontend for a school management platform covering student, teacher & supervisor roles — with attendance tracking, grade management, and assignment administration.',
+    descriptionAr: 'واجهة Flutter لمنصة إدارة مدرسية تشمل إدارة الطلاب والمعلمين والمشرفين، وتتبع الحضور والدرجات والواجبات.',
   },
 ]
 
@@ -196,10 +202,11 @@ const iconTextColor = {
 }
 
 // ── Section ────────────────────────────────────────────────────────────────────
-export function MobileSection() {
+export function MobileSection({ language = 'en' }) {
+  const ar = language === 'ar'
   return (
     <section id="mobile" className="py-32 px-4 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-white dark:from-[#060d1f] dark:via-[#0a1020] dark:to-[#060d1f] -z-10" />
+      <div className="absolute inset-0 bg-[#f4f3ef] dark:bg-[#11100d] -z-10" />
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/30 dark:via-emerald-500/30 to-transparent" />
       <div className="absolute left-0 top-40 w-80 h-80 bg-emerald-400/6 dark:bg-emerald-600/8 rounded-full blur-[100px] -z-10" />
 
@@ -214,12 +221,13 @@ export function MobileSection() {
         >
           <div className="section-label bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 mb-4">
             <Smartphone className="w-3.5 h-3.5" />
-            <span>Mobile Development</span>
+            <span>{ar ? 'تطوير الموبايل' : 'Mobile Development'}</span>
           </div>
-          <h2 className="section-header text-gradient-emerald mb-4">Mobile Apps</h2>
+          <h2 className="section-header text-gradient-emerald mb-4">{ar ? 'تطبيقات الموبايل' : 'Mobile Apps'}</h2>
           <p className="max-w-2xl mx-auto text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Building high-performance cross-platform mobile applications with Flutter & Dart,
-            delivering native-quality experiences on both iOS and Android.
+            {ar
+              ? 'بناء تطبيقات موبايل عابرة للمنصات بأداء عالي باستخدام Flutter وDart، وتجربة مماثلة للتطبيقات الأصلية على iOS وAndroid.'
+              : 'Building high-performance cross-platform mobile applications with Flutter & Dart, delivering native-quality experiences on both iOS and Android.'}
           </p>
         </motion.div>
 
@@ -241,13 +249,13 @@ export function MobileSection() {
                   <div className="card-glow p-8 rounded-2xl flex flex-col gap-6">
                     <div>
                       <h3 className={`text-2xl font-black text-gradient-${project.accentColor} mb-1`}>
-                        {project.title}
+                        {ar && project.titleAr ? project.titleAr : project.title}
                       </h3>
-                      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{project.subtitle}</p>
+                      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{ar && project.subtitleAr ? project.subtitleAr : project.subtitle}</p>
                     </div>
 
                     <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                      {project.description}
+                      {ar && project.descriptionAr ? project.descriptionAr : project.description}
                     </p>
 
                     <div className="grid grid-cols-2 gap-3">
@@ -273,12 +281,12 @@ export function MobileSection() {
                         <a href={project.github} target="_blank" rel="noopener noreferrer"
                           className="btn-primary py-2.5 text-sm flex-1 justify-center">
                           <Github className="w-4 h-4" />
-                          View on GitHub
+                          {ar ? 'عرض على GitHub' : 'View on GitHub'}
                         </a>
                       ) : (
                         <div className="flex-1 flex items-center justify-center py-2.5 px-4 rounded-xl text-sm border border-slate-200 dark:border-white/10"
                           style={{ color: 'var(--text-muted)', background: 'var(--bg-card2)' }}>
-                          Private Project
+                          {ar ? 'مشروع خاص' : 'Private Project'}
                         </div>
                       )}
                     </div>

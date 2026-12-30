@@ -33,7 +33,8 @@ const fade = (delay = 0) => ({
   transition:  { duration: 0.6, delay },
 })
 
-export function Contact() {
+export function Contact({ language = 'en' }) {
+  const ar = language === 'ar'
   const whatsapp = () => {
     const msg = encodeURIComponent("Hi Sarah, I saw your portfolio and I'd like to connect!")
     window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, '_blank')
@@ -52,18 +53,19 @@ export function Contact() {
         <motion.div {...fade()} className="text-center mb-14">
           <div className="section-label bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/20 text-violet-600 dark:text-violet-400 mb-4">
             <Mail className="w-3.5 h-3.5" />
-            <span>Get In Touch</span>
+            <span>{ar ? 'تواصل معي' : 'Get In Touch'}</span>
           </div>
-          <h2 className="section-header text-gradient-violet mb-4">Let's Work Together</h2>
+          <h2 className="section-header text-gradient-violet mb-4">{ar ? 'لنعمل معاً' : "Let's Work Together"}</h2>
           <p className="text-base max-w-xl mx-auto leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Have a project, a job opportunity, or just want to say hello?
-            Pick the easiest way to reach me below.
+            {ar
+              ? 'هل لديك مشروع أو فرصة عمل أو تريد فقط السلام؟ اختر أسهل طريقة للتواصل معي.'
+              : 'Have a project, a job opportunity, or just want to say hello? Pick the easiest way to reach me below.'}
           </p>
           {/* Open to work badge */}
           <div className="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-full border text-sm font-medium"
             style={{ background: 'rgba(52,211,153,0.08)', borderColor: 'rgba(52,211,153,0.25)', color: '#34d399' }}>
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Open to Work — Worldwide Opportunities
+            {ar ? 'متاحة للعمل — فرص حول العالم' : 'Open to Work — Worldwide Opportunities'}
             <Sparkles className="w-3.5 h-3.5" />
           </div>
         </motion.div>
@@ -85,7 +87,7 @@ export function Contact() {
                 </div>
                 <div className="flex items-center gap-1.5 text-emerald-100 text-[11px] font-medium bg-white/15 px-2.5 py-1 rounded-full">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-200 animate-pulse" />
-                  Fastest reply
+                  {ar ? 'أسرع رد' : 'Fastest reply'}
                 </div>
               </div>
               <div className="mb-4">
@@ -94,7 +96,7 @@ export function Contact() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-white/90 text-sm font-semibold group-hover:translate-x-1 transition-transform duration-200">
-                  Chat Now →
+                  {ar ? 'تحدث الآن ←' : 'Chat Now →'}
                 </span>
                 <CopyButton text="+963998740489" light />
               </div>
@@ -114,7 +116,7 @@ export function Contact() {
                   <Mail className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-violet-100/70 text-[11px] font-medium bg-white/15 px-2.5 py-1 rounded-full">
-                  Replies in 24h
+                  {ar ? 'رد خلال 24 ساعة' : 'Replies in 24h'}
                 </div>
               </div>
               <div className="mb-4">
@@ -123,7 +125,7 @@ export function Contact() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-white/90 text-sm font-semibold group-hover:translate-x-1 transition-transform duration-200">
-                  Send Email →
+                  {ar ? 'أرسل بريداً ←' : 'Send Email →'}
                 </span>
                 <CopyButton text={EMAIL} light />
               </div>
@@ -176,8 +178,8 @@ export function Contact() {
               <Download className="w-5 h-5 text-amber-600 dark:text-amber-400" />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-bold text-amber-700 dark:text-amber-300">Download CV</div>
-              <div className="text-[11px] text-amber-600/70 dark:text-amber-400/60">PDF · Up to date</div>
+              <div className="text-sm font-bold text-amber-700 dark:text-amber-300">{ar ? 'تحميل السيرة' : 'Download CV'}</div>
+              <div className="text-[11px] text-amber-600/70 dark:text-amber-400/60">{ar ? 'PDF · محدثة' : 'PDF · Up to date'}</div>
             </div>
             <ExternalLink className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 transition-opacity text-amber-500" />
           </motion.a>
@@ -186,7 +188,9 @@ export function Contact() {
         {/* ── Response time note ── */}
         <motion.div {...fade(0.35)} className="text-center pt-6">
           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            Usually reply within a few hours on WhatsApp · 24h on Email
+            {ar
+              ? 'أرد عادة خلال ساعات عبر واتساب · وخلال 24 ساعة عبر البريد'
+              : 'Usually reply within a few hours on WhatsApp · 24h on Email'}
           </p>
         </motion.div>
 

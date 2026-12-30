@@ -51,7 +51,8 @@ function Key({ idx, width, litKeys }) {
 }
 
 // ─── Main export ──────────────────────────────────────────────────────────────
-export function Hero3D() {
+export function Hero3D({ language = 'en' }) {
+  const ar = language === 'ar'
   const [isOpen,     setIsOpen]     = useState(false)
   const [typed,      setTyped]      = useState('')
   const [powerFlash, setPowerFlash] = useState(false)
@@ -231,7 +232,7 @@ export function Hero3D() {
                           animate={{ opacity: [0.15, 0.5, 0.15] }}
                           transition={{ repeat: Infinity, duration: 2.6 }}
                         >
-                          Click to explore
+                          {ar ? 'اضغط للاستكشاف' : 'Click to explore'}
                         </motion.p>
                       </motion.div>
                     )}
@@ -270,12 +271,12 @@ export function Hero3D() {
                             </div>
                             <div>
                               <div className="text-[8.5px] font-black text-[#f5f2ea] leading-none">Sarah Salem</div>
-                                <div className="text-[6.5px] text-[#d2b66f]/75 leading-none mt-[2px]">Frontend & Mobile Developer</div>
+                                <div className="text-[6.5px] text-[#d2b66f]/75 leading-none mt-[2px]">{ar ? 'مطورة واجهات أمامية وموبايل' : 'Frontend & Mobile Developer'}</div>
                             </div>
                           </div>
                           <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.25)' }}>
                             <span className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
-                            <span className="text-[6px] text-emerald-400 font-bold">Open to Work</span>
+                            <span className="text-[6px] text-emerald-400 font-bold">{ar ? 'متاحة للعمل' : 'Open to Work'}</span>
                           </div>
                         </motion.div>
 
@@ -328,8 +329,8 @@ export function Hero3D() {
                         {/* ── Section cards ── */}
                         <div className="grid grid-cols-2 gap-1 flex-1">
                           {[
-                            { icon: '📱', label: 'Mobile', sub: '2 Apps',  href: '#mobile', c: 'rgba(205,170,102,0.12)', b: 'rgba(205,170,102,0.25)' },
-                            { icon: '🌐', label: 'Web',    sub: '3 Sites', href: '#web',    c: 'rgba(205,170,102,0.12)', b: 'rgba(205,170,102,0.25)' },
+                            { icon: '📱', label: ar ? 'الموبايل' : 'Mobile', sub: ar ? 'تطبيقان' : '2 Apps',  href: '#mobile', c: 'rgba(205,170,102,0.12)', b: 'rgba(205,170,102,0.25)' },
+                            { icon: '🌐', label: ar ? 'الويب' : 'Web',    sub: ar ? 'ثلاثة مواقع' : '3 Sites', href: '#web',    c: 'rgba(205,170,102,0.12)', b: 'rgba(205,170,102,0.25)' },
                           ].map((sec, i) => (
                             <motion.a
                               key={sec.label}
@@ -361,10 +362,10 @@ export function Hero3D() {
                           whileHover={{ opacity: 0.88 }}
                         >
                           <span className="w-1 h-1 rounded-full bg-emerald-400" />
-                          Let's Work Together →
+                          {ar ? 'لنعمل معاً ←' : "Let's Work Together →"}
                         </motion.a>
 
-                        <p className="text-center text-[5.5px] text-white/10 tracking-widest uppercase">tap screen to close</p>
+                        <p className="text-center text-[5.5px] text-white/10 tracking-widest uppercase">{ar ? 'انقر مرتين للإغلاق' : 'tap screen to close'}</p>
 
                       </motion.div>
                     )}
