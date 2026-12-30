@@ -43,28 +43,28 @@ export function Contact({ language = 'en' }) {
   return (
     <section id="contact" className="py-32 px-4 relative overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-[#060d1f] dark:via-[#0b1225] dark:to-[#060d1f] -z-10" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-400/30 dark:via-violet-500/30 to-transparent" />
-      <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-violet-400/6 dark:bg-violet-600/8 rounded-full blur-[120px] -z-10" />
+      <div className="absolute inset-0 bg-[#f4f3ef] dark:bg-[#11100d] -z-10" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#b49356]/30 to-transparent" />
+      <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#b49356]/8 rounded-full blur-[120px] -z-10" />
 
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}
         <motion.div {...fade()} className="text-center mb-14">
-          <div className="section-label bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/20 text-violet-600 dark:text-violet-400 mb-4">
+          <div className="section-label bg-[#7c5a22]/10 border border-[#b49356]/25 text-[#7c5a22] dark:text-[#d8b66f] mb-4">
             <Mail className="w-3.5 h-3.5" />
             <span>{ar ? 'تواصل معي' : 'Get In Touch'}</span>
           </div>
-          <h2 className="section-header text-gradient-violet mb-4">{ar ? 'لنعمل معاً' : "Let's Work Together"}</h2>
+          <h2 className="section-header mb-4">{ar ? 'لنعمل معاً' : "Let's Work Together"}</h2>
           <p className="text-base max-w-xl mx-auto leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             {ar
-              ? 'هل لديك مشروع أو فرصة عمل أو تريد فقط السلام؟ اختر أسهل طريقة للتواصل معي.'
+              ? 'هل لديك مشروع أو فرصة عمل أو تريد فقط إلقاء التحية؟ اختر أسهل طريقة للتواصل معي.'
               : 'Have a project, a job opportunity, or just want to say hello? Pick the easiest way to reach me below.'}
           </p>
           {/* Open to work badge */}
-          <div className="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-full border text-sm font-medium"
-            style={{ background: 'rgba(52,211,153,0.08)', borderColor: 'rgba(52,211,153,0.25)', color: '#34d399' }}>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-full border text-sm font-medium text-[#7c5a22] dark:text-[#d8b66f]"
+            style={{ background: 'rgba(124,90,34,0.08)', borderColor: 'rgba(180,147,86,0.35)' }}>
+            <span className="w-2 h-2 rounded-full bg-[#9a742e] animate-pulse" />
             {ar ? 'متاحة للعمل — فرص حول العالم' : 'Open to Work — Worldwide Opportunities'}
             <Sparkles className="w-3.5 h-3.5" />
           </div>
@@ -75,59 +75,55 @@ export function Contact({ language = 'en' }) {
 
           {/* WhatsApp */}
           <motion.div {...fade(0.1)}
-            className="relative rounded-2xl overflow-hidden group cursor-pointer"
+            className="relative rounded-2xl overflow-hidden group cursor-pointer border border-[#b49356]/25 bg-[#f8f6f0] dark:bg-[#1a1813]"
             onClick={whatsapp}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 to-teal-600" />
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="relative p-6">
               <div className="flex items-start justify-between mb-8">
-                <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
-                  <MessageCircle className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 rounded-2xl bg-[#7c5a22]/10 border border-[#b49356]/20 flex items-center justify-center">
+                  <MessageCircle className="w-6 h-6 text-[#7c5a22] dark:text-[#d8b66f]" />
                 </div>
-                <div className="flex items-center gap-1.5 text-emerald-100 text-[11px] font-medium bg-white/15 px-2.5 py-1 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-200 animate-pulse" />
+                <div className="flex items-center gap-1.5 text-[#7c5a22] dark:text-[#d8b66f] text-[11px] font-medium bg-[#7c5a22]/10 px-2.5 py-1 rounded-full">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9a742e] animate-pulse" />
                   {ar ? 'أسرع رد' : 'Fastest reply'}
                 </div>
               </div>
               <div className="mb-4">
-                <div className="text-white font-bold text-lg mb-0.5">WhatsApp</div>
-                <div className="text-emerald-100/80 text-sm">+963 998 740 489</div>
+                <div className="text-[var(--text-primary)] font-bold text-lg mb-0.5">WhatsApp</div>
+                <div className="text-[var(--text-secondary)] text-sm">+963 998 740 489</div>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-white/90 text-sm font-semibold group-hover:translate-x-1 transition-transform duration-200">
+                <span className="text-[#7c5a22] dark:text-[#d8b66f] text-sm font-semibold group-hover:translate-x-1 transition-transform duration-200">
                   {ar ? 'تحدث الآن ←' : 'Chat Now →'}
                 </span>
-                <CopyButton text="+963998740489" light />
+                <CopyButton text="+963998740489" light={false} />
               </div>
             </div>
           </motion.div>
 
           {/* Email */}
           <motion.div {...fade(0.15)}
-            className="relative rounded-2xl overflow-hidden group cursor-pointer"
+            className="relative rounded-2xl overflow-hidden group cursor-pointer border border-[#b49356]/25 bg-[#f8f6f0] dark:bg-[#1a1813]"
             onClick={() => window.location.href = `mailto:${EMAIL}`}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-[#7c5a22] to-[#9a742e]" />
-            <div className="absolute inset-0 bg-gradient-to-br from-violet-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="relative p-6">
               <div className="flex items-start justify-between mb-8">
-                <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
-                  <Mail className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 rounded-2xl bg-[#7c5a22]/10 border border-[#b49356]/20 flex items-center justify-center">
+                  <Mail className="w-6 h-6 text-[#7c5a22] dark:text-[#d8b66f]" />
                 </div>
-                <div className="text-violet-100/70 text-[11px] font-medium bg-white/15 px-2.5 py-1 rounded-full">
+                <div className="text-[#7c5a22] dark:text-[#d8b66f] text-[11px] font-medium bg-[#7c5a22]/10 px-2.5 py-1 rounded-full">
                   {ar ? 'رد خلال 24 ساعة' : 'Replies in 24h'}
                 </div>
               </div>
               <div className="mb-4">
-                <div className="text-white font-bold text-lg mb-0.5">Email</div>
-                <div className="text-violet-100/80 text-xs font-mono truncate">{EMAIL}</div>
+                <div className="text-[var(--text-primary)] font-bold text-lg mb-0.5">Email</div>
+                <div className="text-[var(--text-secondary)] text-xs font-mono truncate">{EMAIL}</div>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-white/90 text-sm font-semibold group-hover:translate-x-1 transition-transform duration-200">
+                <span className="text-[#7c5a22] dark:text-[#d8b66f] text-sm font-semibold group-hover:translate-x-1 transition-transform duration-200">
                   {ar ? 'أرسل بريداً ←' : 'Send Email →'}
                 </span>
-                <CopyButton text={EMAIL} light />
+                <CopyButton text={EMAIL} light={false} />
               </div>
             </div>
           </motion.div>
@@ -140,7 +136,7 @@ export function Contact({ language = 'en' }) {
           <motion.a {...fade(0.2)}
             href="https://www.linkedin.com/in/sarah-salem-5a35783b2"
             target="_blank" rel="noopener noreferrer"
-            className="card-glow p-5 rounded-2xl flex items-center gap-4 group hover:border-blue-300 dark:hover:border-blue-500/40 transition-all"
+            className="card-glow p-5 rounded-2xl flex items-center gap-4 group hover:border-[#b49356]/50 transition-all"
           >
             <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-500/15 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
               <Linkedin className="w-5 h-5 text-blue-600 dark:text-blue-400" />
@@ -156,7 +152,7 @@ export function Contact({ language = 'en' }) {
           <motion.a {...fade(0.25)}
             href="https://github.com/sero117"
             target="_blank" rel="noopener noreferrer"
-            className="card-glow p-5 rounded-2xl flex items-center gap-4 group hover:border-slate-400 dark:hover:border-white/25 transition-all"
+            className="card-glow p-5 rounded-2xl flex items-center gap-4 group hover:border-[#b49356]/50 transition-all"
           >
             <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/8 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
               <Github className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />

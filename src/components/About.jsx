@@ -157,7 +157,7 @@ export function About({ language = 'en' }) {
               <div className="space-y-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  {ar ? 'عن بعد / هجين / حضوري' : 'Remote / Hybrid / On-site'}
+                  {ar ? 'عن بعد أو حضوري' : 'Remote or On-site'}
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -180,7 +180,7 @@ export function About({ language = 'en' }) {
             </div>
             <div>
               <div className="text-xs font-semibold tracking-widest uppercase mb-1 text-violet-600 dark:text-violet-400">{ar ? 'التعليم' : 'Education'}</div>
-              <h3 className="text-lg font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>University of Kalamoon</h3>
+              <h3 className="text-lg font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>{ar ? 'جامعة القلمون' : 'University of Kalamoon'}</h3>
               <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{ar ? 'بكالوريوس هندسة تقنية المعلومات' : 'B.Sc. Information Technology Engineering'}</p>
               <p className="text-xs mt-1.5" style={{ color: 'var(--text-muted)' }}>{ar ? 'أساس قوي في هندسة البرمجيات والخوارزميات وتصميم الأنظمة' : 'Strong foundation in software architecture, algorithms, and systems design'}</p>
             </div>

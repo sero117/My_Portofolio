@@ -150,7 +150,10 @@
 
   /* ── Section Labels ── */
   .section-header {
-    @apply text-4xl sm:text-5xl lg:text-6xl font-black leading-tight bg-clip-text text-transparent;
+    @apply text-4xl sm:text-5xl lg:text-6xl font-black leading-tight;
+    color: var(--text-primary);
+    background: none;
+    -webkit-text-fill-color: currentColor;
   }
   .section-label {
     @apply inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full;
@@ -232,8 +235,18 @@
 .text-gradient-cyan,
 .text-gradient-emerald,
 .text-gradient-amber {
-  background-image: linear-gradient(to right, #171710, #7c5a22) !important;
-  color: transparent;
+  background: none !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark .text-gradient-violet,
+.dark .text-gradient-gold,
+.dark .text-gradient-cyan,
+.dark .text-gradient-emerald,
+.dark .text-gradient-amber {
+  -webkit-text-fill-color: #f5f2ea !important;
+  color: #f5f2ea !important;
 }
 
 /* Scrollbar */

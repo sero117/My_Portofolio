@@ -204,6 +204,28 @@ const iconTextColor = {
 // ── Section ────────────────────────────────────────────────────────────────────
 export function MobileSection({ language = 'en' }) {
   const ar = language === 'ar'
+  const featureText = (label, desc) => {
+    if (!ar) return [label, desc]
+    const translations = {
+      'Real-time Tracking': 'تتبع لحظي',
+      'Socket.io powered live updates': 'تحديثات لحظية عبر Socket.io',
+      'Google Maps': 'خرائط Google',
+      'Interactive route planning': 'تخطيط مسارات تفاعلي',
+      'API Integration': 'تكامل واجهات',
+      'Dio REST API client': 'عميل Dio لواجهات REST',
+      'State: GetX': 'الحالة: GetX',
+      'Clean reactive state management': 'إدارة حالة تفاعلية ونظيفة',
+      'Users & Roles': 'المستخدمون والأدوار',
+      'Students, teachers & supervisors': 'الطلاب والمعلمون والمشرفون',
+      'Grades & Assignments': 'الدرجات والواجبات',
+      'Academic tracking & tasks': 'متابعة أكاديمية وواجبات',
+      'Attendance System': 'نظام الحضور',
+      'Daily student monitoring': 'متابعة حضور الطلاب يومياً',
+      'REST API': 'واجهة REST',
+      'HTTP client integration': 'تكامل عميل HTTP',
+    }
+    return [translations[label] || label, translations[desc] || desc]
+  }
   return (
     <section id="mobile" className="py-32 px-4 relative overflow-hidden">
       <div className="absolute inset-0 bg-[#f4f3ef] dark:bg-[#11100d] -z-10" />
@@ -259,15 +281,18 @@ export function MobileSection({ language = 'en' }) {
                     </p>
 
                     <div className="grid grid-cols-2 gap-3">
-                      {project.features.map((f) => (
+                      {project.features.map((f) => {
+                        const [featureLabel, featureDesc] = featureText(f.label, f.desc)
+                        return (
                         <div key={f.label} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06]">
                           <f.icon className={`w-4 h-4 mt-0.5 flex-shrink-0 ${iconTextColor[project.accentColor]}`} />
                           <div>
-                            <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>{f.label}</div>
-                            <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{f.desc}</div>
+                            <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>{featureLabel}</div>
+                            <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{featureDesc}</div>
                           </div>
                         </div>
-                      ))}
+                        )
+                      })}
                     </div>
 
                     <div className="flex flex-wrap gap-1.5">
