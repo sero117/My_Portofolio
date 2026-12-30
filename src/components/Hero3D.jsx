@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect, useRef } from 'react'
 
 // ─── Static data ──────────────────────────────────────────────────────────────
-const SKILLS = ['Flutter', 'React', 'Dart', 'TypeScript', 'Node.js']
+const SKILLS = ['Flutter', 'Angular', 'Dart', 'TypeScript', '.NET']
 
 const SECTIONS = [
   { icon: '📱', label: 'Mobile Apps', href: '#mobile' },
@@ -57,7 +57,16 @@ export function Hero3D() {
   const [powerFlash, setPowerFlash] = useState(false)
   const [litKeys,    setLitKeys]    = useState(() => new Set())
   const prevOpen = useRef(false)
+  const clickTimer = useRef(null)
   const FULL_URL = 'sero117.github.io/My_Portofolio'
+  const handleClick = () => {
+    if (clickTimer.current) clearTimeout(clickTimer.current)
+    clickTimer.current = setTimeout(() => setIsOpen(value => !value), 220)
+  }
+  const handleDoubleClick = () => {
+    if (clickTimer.current) clearTimeout(clickTimer.current)
+    setIsOpen(false)
+  }
 
   // Address-bar typewriter
   useEffect(() => {
@@ -75,6 +84,10 @@ export function Hero3D() {
   useEffect(() => {
     const t = setTimeout(() => setIsOpen(true), 2000)
     return () => clearTimeout(t)
+  }, [])
+
+  useEffect(() => () => {
+    if (clickTimer.current) clearTimeout(clickTimer.current)
   }, [])
 
   // White power-on flash
@@ -150,8 +163,8 @@ export function Hero3D() {
 
           {/* ── LID ─────────────────────────────────────────────────────────── */}
           <div
-            onClick={() => setIsOpen(v => !v)}
-            onDoubleClick={() => setIsOpen(false)}
+            onClick={handleClick}
+            onDoubleClick={handleDoubleClick}
             title="Double-click to close the laptop"
           >
             <div
@@ -256,8 +269,8 @@ export function Hero3D() {
                               <span className="text-white font-black text-[8px]">SS</span>
                             </div>
                             <div>
-                              <div className="text-[8.5px] font-black text-white leading-none">Sarah Salem</div>
-                              <div className="text-[6.5px] text-slate-400 leading-none mt-[2px]">Frontend & Mobile Developer</div>
+                              <div className="text-[8.5px] font-black text-[#f5f2ea] leading-none">Sarah Salem</div>
+                                <div className="text-[6.5px] text-[#d2b66f]/75 leading-none mt-[2px]">Frontend & Mobile Developer</div>
                             </div>
                           </div>
                           <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.25)' }}>
@@ -292,10 +305,10 @@ export function Hero3D() {
                         >
                           {[
                             { label: '⚡ Flutter', color: '#67e8f9' },
-                            { label: '⚛ React',   color: '#93c5fd' },
+                            { label: 'A Angular',  color: '#d2b66f' },
                             { label: '🟦 Dart',     color: '#93c5fd' },
                             { label: 'TS',          color: '#67e8f9' },
-                            { label: '🟢 Node.js', color: '#86efac' },
+                            { label: 'NET',        color: '#d2b66f' },
                           ].map((sk, i) => (
                             <motion.span
                               key={sk.label}
@@ -405,7 +418,7 @@ export function Hero3D() {
       <motion.div
         className="absolute -bottom-3 left-6 right-6 h-5 rounded-full blur-xl"
         animate={{
-          background: isOpen ? 'rgba(124,58,237,0.4)' : 'rgba(0,0,0,0.25)',
+          background: isOpen ? 'rgba(205,170,102,0.25)' : 'rgba(0,0,0,0.25)',
           scaleX: isOpen ? 1.2 : 1,
         }}
         transition={{ duration: 0.7 }}
@@ -414,19 +427,19 @@ export function Hero3D() {
       {/* Badge — Flutter */}
       <motion.div
         className="absolute -left-12 top-10 backdrop-blur-md rounded-xl px-3 py-2 shadow-xl hidden lg:flex items-center gap-2"
-        style={{ background: 'rgba(13,21,53,0.9)', border: '1px solid rgba(124,58,237,0.3)' }}
+        style={{ background: 'rgba(43,37,25,0.95)', border: '1px solid rgba(205,170,102,0.35)' }}
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.4, duration: 0.6 }}
       >
-        <div className="w-6 h-6 rounded-lg flex items-center justify-center text-sm" style={{ background: 'rgba(124,58,237,0.2)' }}>⚡</div>
+        <div className="w-6 h-6 rounded-lg flex items-center justify-center text-sm" style={{ background: 'rgba(205,170,102,0.15)' }}>⚡</div>
         <div>
           <div className="text-[10px] font-bold text-white leading-none">Flutter</div>
           <div className="text-[9px] text-slate-500">Mobile Dev</div>
         </div>
       </motion.div>
 
-      {/* Badge — React */}
+      {/* Badge — Angular */}
       <motion.div
         className="absolute -right-12 top-24 backdrop-blur-md rounded-xl px-3 py-2 shadow-xl hidden lg:flex items-center gap-2"
         style={{ background: 'rgba(43,37,25,0.95)', border: '1px solid rgba(205,170,102,0.35)' }}
@@ -434,9 +447,9 @@ export function Hero3D() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.6, duration: 0.6 }}
       >
-        <div className="w-6 h-6 rounded-lg flex items-center justify-center text-sm" style={{ background: 'rgba(6,182,212,0.15)' }}>⚛</div>
+        <div className="w-6 h-6 rounded-lg flex items-center justify-center text-sm" style={{ background: 'rgba(205,170,102,0.15)' }}>A</div>
         <div>
-          <div className="text-[10px] font-bold text-white leading-none">React</div>
+          <div className="text-[10px] font-bold text-white leading-none">Angular</div>
           <div className="text-[9px] text-slate-500">Frontend Dev</div>
         </div>
       </motion.div>

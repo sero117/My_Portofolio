@@ -17,6 +17,7 @@ const stats = [
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false)
+  const [language, setLanguage] = useState(() => window.localStorage.getItem('language') || 'en')
 
   useEffect(() => {
     const saved = window.localStorage.getItem('theme')
@@ -28,9 +29,17 @@ export default function App() {
     window.localStorage.setItem('theme', darkMode ? 'dark' : 'light')
   }, [darkMode])
 
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+    window.localStorage.setItem('language', language)
+  }, [language])
+
+  const ar = language === 'ar'
+
   return (
     <div className="min-h-screen overflow-x-hidden">
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} language={language} setLanguage={setLanguage} />
 
       <main>
         {/* ─── HERO SECTION ─── */}
@@ -42,9 +51,9 @@ export default function App() {
           <div className="absolute inset-0 bg-[#f4f3ef] dark:bg-[#11100d]" />
           <div className="absolute inset-0 bg-grid-pattern opacity-60" />
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-[15%] left-[10%] w-72 h-72 bg-violet-400/10 dark:bg-violet-600/15 rounded-full blur-[100px]" />
-            <div className="absolute top-[35%] right-[8%] w-96 h-96 bg-cyan-400/10 dark:bg-cyan-500/10 rounded-full blur-[120px]" />
-            <div className="absolute bottom-[10%] left-[30%] w-60 h-60 bg-fuchsia-400/8 dark:bg-fuchsia-600/10 rounded-full blur-[80px]" />
+            <div className="absolute top-[15%] left-[10%] w-72 h-72 bg-[#b49356]/5 rounded-full blur-[100px]" />
+            <div className="absolute top-[35%] right-[8%] w-96 h-96 bg-[#b49356]/5 rounded-full blur-[120px]" />
+            <div className="absolute bottom-[10%] left-[30%] w-60 h-60 bg-[#71501f]/5 rounded-full blur-[80px]" />
           </div>
 
           <div className="relative z-10 w-full max-w-7xl mx-auto">
@@ -76,7 +85,7 @@ export default function App() {
                   transition={{ delay: 0.3, duration: 0.7 }}
                   className="text-base sm:text-lg font-mono text-[#7c5a22] dark:text-[#d8b66f] mb-5"
                 >
-                  Frontend Developer & Mobile Developer
+                  {ar ? 'مطورة واجهات أمامية وتطبيقات موبايل' : 'Frontend Developer & Mobile Developer'}
                 </motion.div>
 
                 {/* Description */}
@@ -87,8 +96,9 @@ export default function App() {
                   className="text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-4"
                   style={{ color: 'var(--text-secondary)' }}
                 >
-                  I build responsive web experiences and high-performance mobile apps
-                  with clean interfaces, smooth interactions, and maintainable code.
+                  {ar
+                    ? 'أبني واجهات ويب متجاوبة وتطبيقات موبايل عالية الأداء بتصميمات واضحة وتجربة سلسة وكود قابل للصيانة.'
+                    : 'I build responsive web experiences and high-performance mobile apps with clean interfaces, smooth interactions, and maintainable code.'}
                 </motion.p>
 
                 {/* Location */}
@@ -100,7 +110,7 @@ export default function App() {
                   style={{ color: 'var(--text-muted)' }}
                 >
                   <MapPin className="w-4 h-4 text-[#8a6529] flex-shrink-0" />
-                  <span>Open to <span className="text-violet-600 dark:text-violet-300 font-semibold">Remote & On-site</span> opportunities worldwide</span>
+                  <span>{ar ? 'متاحة للعمل ' : 'Open to '}<span className="text-[#7c5a22] dark:text-[#d8b66f] font-semibold">{ar ? 'عن بعد أو في الموقع' : 'Remote & On-site'}</span>{ar ? ' حول العالم' : ' opportunities worldwide'}</span>
                 </motion.div>
 
                 {/* CTA Buttons */}
@@ -112,7 +122,7 @@ export default function App() {
                 >
                   <a href="#mobile" className="btn-primary text-center justify-center">
                     <Eye className="w-4 h-4" />
-                    View My Work
+                    {ar ? 'شاهد أعمالي' : 'View My Work'}
                   </a>
                   <a
                     href="https://drive.google.com/file/d/104L4RxsPFV1uhMGjx5lquWZbtVtUJOgh/view?usp=sharing"
@@ -121,7 +131,7 @@ export default function App() {
                     className="btn-outline text-center justify-center"
                   >
                     <Download className="w-4 h-4" />
-                    Download CV
+                    {ar ? 'تحميل السيرة' : 'Download CV'}
                   </a>
                 </motion.div>
 
@@ -169,7 +179,7 @@ export default function App() {
                 <div className="card-glow rounded-2xl p-5 text-center max-w-xs mx-auto">
                   {/* Photo */}
                   <div className="relative inline-block mb-3">
-                    <div className="w-24 h-24 rounded-2xl overflow-hidden ring-4 ring-violet-500/20 shadow-xl shadow-violet-500/10 mx-auto">
+                    <div className="w-24 h-24 rounded-2xl overflow-hidden ring-4 ring-[#b49356]/20 shadow-xl shadow-[#b49356]/10 mx-auto">
                       <img
                         src={`${import.meta.env.BASE_URL}images/my_picture.jpg`}
                         alt="Sarah Salem"
@@ -192,7 +202,7 @@ export default function App() {
                   <div className="flex flex-wrap gap-1.5 justify-center mb-4">
                     {[
                       { label: '⚡ Flutter', color: '#67e8f9' },
-                      { label: '⚛ React',   color: '#93c5fd' },
+                      { label: 'A Angular',  color: '#d2b66f' },
                       { label: '🟦 Dart',    color: '#93c5fd' },
                       { label: '◻️ TypeScript', color: '#67e8f9' },
                       { label: '🟢 Node.js', color: '#86efac' },

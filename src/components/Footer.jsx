@@ -15,13 +15,13 @@ const socials = [
   { href: 'https://wa.me/963998740489', icon: MessageCircle, label: 'WhatsApp' },
 ]
 
-const skills = ['Flutter', 'Dart', 'React', 'JavaScript', 'TypeScript', 'Node.js', 'Tailwind CSS', 'Git']
+const skills = ['Flutter', 'Dart', 'Angular', 'JavaScript', 'TypeScript', 'Node.js', 'Tailwind CSS', 'Git']
 
 export function Footer() {
   return (
     <footer className="relative pt-20 pb-8 px-4 overflow-hidden">
       {/* Top border */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-400/30 dark:via-violet-500/40 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#b49356]/30 to-transparent" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-40 bg-violet-400/5 dark:bg-violet-600/8 rounded-full blur-[80px] -z-10" />
 
       <div className="max-w-6xl mx-auto">
@@ -39,7 +39,7 @@ export function Footer() {
                 S
               </div>
               <span className="text-xl font-black" style={{ color: 'var(--text-primary)' }}>
-                Sarah<span className="text-violet-500">.</span>
+                Sarah<span className="text-[#8a6529]">.</span>
               </span>
             </div>
             <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--text-muted)' }}>

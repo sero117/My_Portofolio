@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Sun, Moon, Menu, X } from 'lucide-react'
+import { Sun, Moon, Menu, X, Languages } from 'lucide-react'
 
 const navLinks = [
   { href: '#about',   label: 'About'   },
@@ -9,7 +9,7 @@ const navLinks = [
   { href: '#contact', label: 'Contact' },
 ]
 
-export function Navbar({ darkMode, setDarkMode }) {
+export function Navbar({ darkMode, setDarkMode, language, setLanguage }) {
   const [scrolled,       setScrolled]       = useState(false)
   const [menuOpen,       setMenuOpen]        = useState(false)
   const [activeSection,  setActiveSection]   = useState('hero')
@@ -44,6 +44,17 @@ export function Navbar({ darkMode, setDarkMode }) {
   }, [])
 
   const close = () => setMenuOpen(false)
+  const ar = language === 'ar'
+  const labels = ar
+    ? { about: 'من أنا', mobile: 'الموبايل', web: 'الويب', contact: 'التواصل', hire: 'تواصل معي' }
+    : { about: 'About', mobile: 'Mobile', web: 'Web', contact: 'Contact', hire: 'Hire Me' }
+  const translatedLinks = navLinks.map(link => ({
+    ...link,
+    label: link.href === '#about' ? labels.about
+      : link.href === '#mobile' ? labels.mobile
+      : link.href === '#web' ? labels.web
+      : labels.contact,
+  }))
 
   return (
     <>
@@ -65,7 +76,7 @@ export function Navbar({ darkMode, setDarkMode }) {
       >
         <div className={`mx-auto max-w-6xl rounded-2xl border transition-all duration-300 ${
           scrolled
-            ? 'border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#060d1f]/95 backdrop-blur-xl shadow-xl shadow-slate-200/50 dark:shadow-black/40'
+            ? 'border-slate-200 dark:border-[#d2b66f]/15 bg-white/95 dark:bg-[#11100d]/95 backdrop-blur-xl shadow-xl shadow-slate-200/50 dark:shadow-black/40'
             : 'border-slate-200/60 dark:border-white/5 bg-white/70 dark:bg-white/[0.03] backdrop-blur-md'
         }`}>
           <div className="flex items-center justify-between py-2.5 px-4 sm:px-5">
@@ -83,7 +94,7 @@ export function Navbar({ darkMode, setDarkMode }) {
 
             {/* Desktop nav links */}
             <div className="hidden sm:flex items-center gap-0.5">
-              {navLinks.map(link => {
+              {translatedLinks.map(link => {
                 const isActive = activeSection === link.href.slice(1)
                 return (
                   <a
@@ -91,15 +102,15 @@ export function Navbar({ darkMode, setDarkMode }) {
                     href={link.href}
                     className={`relative px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 ${
                       isActive
-                        ? 'text-violet-600 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/10'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06]'
+                        ? 'text-[#7c5a22] dark:text-[#d8b66f] bg-[#7c5a22]/[0.08] dark:bg-[#d8b66f]/[0.08]'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-[#7c5a22] dark:hover:text-[#d8b66f]'
                     }`}
                   >
                     {link.label}
                     {isActive && (
                       <motion.div
                         layoutId="nav-dot"
-                        className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-violet-500"
+                        className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#8a6529]"
                         transition={{ type: 'spring', stiffness: 300, damping: 28 }}
                       />
                     )}
@@ -110,6 +121,15 @@ export function Navbar({ darkMode, setDarkMode }) {
 
             {/* Right controls */}
             <div className="flex items-center gap-2">
+              <motion.button
+                whileTap={{ scale: 0.93 }}
+                onClick={() => setLanguage(ar ? 'en' : 'ar')}
+                className="h-9 px-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 flex items-center gap-1.5 text-xs font-bold"
+                title={ar ? 'Switch to English' : 'التبديل إلى العربية'}
+              >
+                <Languages className="w-4 h-4 text-[#7c5a22] dark:text-[#d8b66f]" />
+                {ar ? 'EN' : 'AR'}
+              </motion.button>
               {/* Theme toggle */}
               <motion.button
                 whileHover={{ scale: 1.08 }}
@@ -124,7 +144,7 @@ export function Navbar({ darkMode, setDarkMode }) {
                         <Sun className="w-4 h-4 text-amber-500" />
                       </motion.div>
                     : <motion.div key="moon" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                        <Moon className="w-4 h-4 text-violet-600" />
+                        <Moon className="w-4 h-4 text-[#7c5a22]" />
                       </motion.div>
                   }
                 </AnimatePresence>
@@ -135,11 +155,11 @@ export function Navbar({ darkMode, setDarkMode }) {
                 href="#contact"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white shadow-md shadow-violet-500/25 transition-all"
+                className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white shadow-md transition-all"
                 style={{ background: 'linear-gradient(135deg, #7c5a22, #9a742e)' }}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Hire Me
+                {labels.hire}
               </motion.a>
 
               {/* Hamburger — mobile */}
@@ -172,7 +192,7 @@ export function Navbar({ darkMode, setDarkMode }) {
             style={{ background: darkMode ? 'rgba(6,13,31,0.97)' : 'rgba(255,255,255,0.97)', backdropFilter: 'blur(24px)' }}
           >
             <nav className="flex flex-col p-3 gap-1">
-              {navLinks.map((link, i) => {
+              {translatedLinks.map((link, i) => {
                 const isActive = activeSection === link.href.slice(1)
                 return (
                   <motion.a
@@ -184,11 +204,11 @@ export function Navbar({ darkMode, setDarkMode }) {
                     transition={{ delay: i * 0.04 }}
                     className={`flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition-all ${
                       isActive
-                        ? 'bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-300'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] hover:text-violet-600 dark:hover:text-white'
+                        ? 'bg-[#7c5a22]/10 text-[#7c5a22] dark:text-[#d8b66f]'
+                        : 'text-slate-700 dark:text-slate-300'
                     }`}
                   >
-                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-violet-500 flex-shrink-0" />}
+                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#8a6529] flex-shrink-0" />}
                     {link.label}
                   </motion.a>
                 )
@@ -203,7 +223,7 @@ export function Navbar({ darkMode, setDarkMode }) {
                 style={{ background: 'linear-gradient(135deg, #7c5a22, #9a742e)' }}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Hire Me
+                {labels.hire}
               </a>
             </nav>
           </motion.div>

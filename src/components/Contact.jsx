@@ -106,7 +106,7 @@ export function Contact() {
             className="relative rounded-2xl overflow-hidden group cursor-pointer"
             onClick={() => window.location.href = `mailto:${EMAIL}`}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-violet-600 to-fuchsia-600" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#7c5a22] to-[#9a742e]" />
             <div className="absolute inset-0 bg-gradient-to-br from-violet-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="relative p-6">
               <div className="flex items-start justify-between mb-8">

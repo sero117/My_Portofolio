@@ -15,7 +15,7 @@ const skillCategories = [
     label: 'Web Development',
     color: 'violet',
     icon: Globe,
-    skills: ['React.js', 'Node.js', 'JavaScript', 'HTML5 / CSS3', 'Tailwind CSS', 'REST APIs'],
+    skills: ['Angular', '.NET', 'TypeScript', 'HTML5 / CSS3', 'Tailwind CSS', 'REST APIs'],
   },
   {
     label: 'AI & Dev Tools',
@@ -51,7 +51,7 @@ export function About() {
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-[#060d1f] dark:via-[#0b1225] dark:to-[#060d1f] -z-10" />
       <div className="absolute inset-0 bg-grid-pattern opacity-50 -z-10" />
-      <div className="absolute top-20 right-0 w-96 h-96 bg-violet-400/8 dark:bg-violet-600/10 rounded-full blur-[120px] -z-10" />
+      <div className="absolute top-20 right-0 w-96 h-96 bg-[#b49356]/8 rounded-full blur-[120px] -z-10" />
 
       <div className="max-w-6xl mx-auto">
         {/* Header */}
@@ -103,7 +103,7 @@ export function About() {
                 <p className="leading-relaxed text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>
                   I'm a frontend and mobile developer focused on building intuitive
                   cross-platform experiences. I specialize in Flutter for mobile apps
-                  and React for modern, responsive web applications.
+                  and Angular for modern, responsive web applications.
                 </p>
                 <p className="leading-relaxed text-sm" style={{ color: 'var(--text-muted)' }}>
                   I have a strong problem-solving mindset and I'm passionate about writing clean, maintainable code.
@@ -188,7 +188,7 @@ export function About() {
             <div>
               <div className="text-xs font-semibold tracking-widest uppercase mb-1 text-amber-600 dark:text-amber-400">Specialization</div>
               <h3 className="text-lg font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>Mobile & Frontend Development</h3>
-              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Flutter · React · JavaScript</p>
+              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Flutter · Angular · TypeScript</p>
               <p className="text-xs mt-1.5" style={{ color: 'var(--text-muted)' }}>Focused on responsive interfaces and polished user experiences</p>
             </div>
           </motion.div>
