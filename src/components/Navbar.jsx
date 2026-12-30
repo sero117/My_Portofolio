@@ -75,7 +75,7 @@ export function Navbar({ darkMode, setDarkMode }) {
               <motion.div
                 whileHover={{ scale: 1.08, rotate: 4 }}
                 transition={{ type: 'spring', stiffness: 300 }}
-                className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-md shadow-violet-500/30"
+                className="w-8 h-8 rounded-lg bg-[#7c5a22] flex items-center justify-center shadow-md"
               >
                 <span className="text-white font-black text-sm">S</span>
               </motion.div>

@@ -4,27 +4,29 @@
 
 /* ── CSS Variables ── */
 :root {
-  --bg-primary:   #f8fafc;
+  --bg-primary:   #f4f3ef;
   --bg-card:      #ffffff;
   --bg-card2:     #f1f5f9;
   --border-card:  #e2e8f0;
   --border-card2: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-secondary:#475569;
-  --text-muted:   #94a3b8;
-  --dot-color:    rgba(124, 58, 237, 0.08);
+  --text-primary: #171710;
+  --text-secondary:#525249;
+  --text-muted:   #77776d;
+  --dot-color:    rgba(23, 23, 16, 0.11);
+  --accent:       #9a6a24;
+  --accent-dark:  #6f4b1b;
 }
 
 .dark {
-  --bg-primary:   #060d1f;
-  --bg-card:      rgba(255,255,255,0.04);
+  --bg-primary:   #11100d;
+  --bg-card:      rgba(255,255,255,0.045);
   --bg-card2:     rgba(255,255,255,0.02);
-  --border-card:  rgba(124,58,237,0.2);
+  --border-card:  rgba(154,106,36,0.24);
   --border-card2: rgba(255,255,255,0.08);
   --text-primary: #ffffff;
   --text-secondary:#cbd5e1;
   --text-muted:   #64748b;
-  --dot-color:    rgba(139, 92, 246, 0.12);
+  --dot-color:    rgba(206,163,94,0.10);
 }
 
 @layer base {
@@ -41,6 +43,16 @@
 }
 
 @layer components {
+  .section-header {
+    letter-spacing: -0.04em;
+  }
+  .section-label,
+  .tag-violet,
+  .tag-cyan,
+  .tag-emerald,
+  .tag-amber {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
   /* ── Cards ── */
   .card {
     background: var(--bg-card);
@@ -105,11 +117,14 @@
 
   /* ── Buttons ── */
   .btn-primary {
-    @apply inline-flex items-center gap-2 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:scale-[1.03];
-    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+    @apply inline-flex items-center gap-2 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 hover:scale-[1.03];
+    background: #7c5a22;
+    border: 1px solid #7c5a22;
+    box-shadow: 0 4px 20px rgba(124, 90, 34, 0.18);
   }
   .btn-primary:hover {
-    box-shadow: 0 6px 28px rgba(124, 58, 237, 0.45);
+    background: #6f4b1b;
+    box-shadow: 0 6px 28px rgba(124, 90, 34, 0.28);
   }
   .btn-outline {
     @apply inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-xl transition-all duration-300;
@@ -183,6 +198,28 @@
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-12px); }
+}
+
+/* Axiora-inspired neutral and warm-gold palette */
+.text-violet-600,
+.dark .text-violet-300,
+.dark .text-violet-400 {
+  color: #7c5a22 !important;
+}
+.bg-violet-50,
+.dark .bg-violet-500\/10 {
+  background: rgba(124, 90, 34, 0.10) !important;
+}
+.border-violet-200,
+.dark .border-violet-500\/20 {
+  border-color: rgba(124, 90, 34, 0.24) !important;
+}
+.text-gradient-violet,
+.text-gradient-cyan,
+.text-gradient-emerald,
+.text-gradient-amber {
+  background-image: linear-gradient(to right, #171710, #7c5a22) !important;
+  color: transparent;
 }
 
 /* Scrollbar */

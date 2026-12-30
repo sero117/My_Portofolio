@@ -16,7 +16,7 @@ const stats = [
 ]
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true)
+  const [darkMode, setDarkMode] = useState(false)
 
   useEffect(() => {
     const saved = window.localStorage.getItem('theme')
@@ -39,7 +39,7 @@ export default function App() {
           className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 pt-24 pb-12"
         >
           {/* Light mode background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-violet-50/40 to-slate-100 dark:from-[#060d1f] dark:via-[#0d1535] dark:to-[#060d1f]" />
+          <div className="absolute inset-0 bg-[#f4f3ef] dark:bg-[#11100d]" />
           <div className="absolute inset-0 bg-grid-pattern opacity-60" />
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-[15%] left-[10%] w-72 h-72 bg-violet-400/10 dark:bg-violet-600/15 rounded-full blur-[100px]" />
@@ -64,7 +64,7 @@ export default function App() {
                   transition={{ delay: 0.2, duration: 0.8 }}
                   className="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.05] mb-3"
                 >
-                  <span className="bg-gradient-to-br from-slate-900 via-violet-800 to-fuchsia-700 dark:from-white dark:via-violet-100 dark:to-fuchsia-200 bg-clip-text text-transparent">
+                  <span className="text-[#171710] dark:text-[#f5f2ea]">
                     Sarah Salem
                   </span>
                 </motion.h1>
@@ -74,7 +74,7 @@ export default function App() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.7 }}
-                  className="text-xl sm:text-2xl font-semibold text-gradient-violet mb-5"
+                  className="text-base sm:text-lg font-mono text-[#7c5a22] dark:text-[#d8b66f] mb-5"
                 >
                   Frontend Developer & Mobile Developer
                 </motion.div>

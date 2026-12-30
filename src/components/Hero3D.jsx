@@ -149,7 +149,11 @@ export function Hero3D() {
         >
 
           {/* ── LID ─────────────────────────────────────────────────────────── */}
-          <div onClick={() => setIsOpen(v => !v)}>
+          <div
+            onClick={() => setIsOpen(v => !v)}
+            onDoubleClick={() => setIsOpen(false)}
+            title="Double-click to close the laptop"
+          >
             <div
               className="bg-gradient-to-b from-[#2a2a3e] to-[#1a1a2e] rounded-t-2xl border border-white/15 shadow-2xl overflow-hidden"
               style={{ paddingBottom: '63%', position: 'relative' }}
