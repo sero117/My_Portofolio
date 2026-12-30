@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://sero117.github.io/Portfolio", 
+  "homepage": "https://sero117.github.io/My_Portofolio",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
