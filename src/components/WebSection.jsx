@@ -178,7 +178,7 @@ const projects = [
     titleAr: 'منصة المدرسة',
     subtitle: 'School Management Platform',
     subtitleAr: 'منصة إدارة مدرسية',
-    website: null,
+    website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/school',
     github: 'https://github.com/wesamkhateeb98-creator/school-web.git',
     accentColor: 'emerald',
     browserClass: 'bg-emerald-500/70 dark:bg-emerald-500/40',

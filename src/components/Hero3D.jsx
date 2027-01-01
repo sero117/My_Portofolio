@@ -60,14 +60,8 @@ export function Hero3D({ language = 'en' }) {
   const prevOpen = useRef(false)
   const clickTimer = useRef(null)
   const FULL_URL = 'sero117.github.io/My_Portofolio'
-  const handleClick = () => {
-    if (clickTimer.current) clearTimeout(clickTimer.current)
-    clickTimer.current = setTimeout(() => setIsOpen(value => !value), 220)
-  }
-  const handleDoubleClick = () => {
-    if (clickTimer.current) clearTimeout(clickTimer.current)
-    setIsOpen(false)
-  }
+  const handleClick = () => {}
+  const handleDoubleClick = () => setIsOpen(false)
 
   // Address-bar typewriter
   useEffect(() => {
@@ -175,11 +169,11 @@ export function Hero3D({ language = 'en' }) {
               <div className="absolute inset-[6px] bg-[#080810] rounded-xl overflow-hidden flex flex-col">
 
                 {/* Browser chrome */}
-                <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#111122] border-b border-white/[0.06] flex-shrink-0">
+                <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#3a301f] border-b border-[#d0b47a]/20 flex-shrink-0">
                   <div className="flex gap-1">
-                    <div className="w-2 h-2 rounded-full bg-red-500/80" />
-                    <div className="w-2 h-2 rounded-full bg-amber-500/80" />
-                    <div className="w-2 h-2 rounded-full bg-emerald-500/80" />
+                    <div className="w-2 h-2 rounded-full bg-[#71501f]/80" />
+                    <div className="w-2 h-2 rounded-full bg-[#b49356]/80" />
+                    <div className="w-2 h-2 rounded-full bg-[#d2b66f]/80" />
                   </div>
                   <div className="flex-1 mx-2 h-3.5 rounded-md bg-white/[0.06] border border-white/[0.04] flex items-center px-2 gap-1 overflow-hidden">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#d2b66f]/80 flex-shrink-0" />
