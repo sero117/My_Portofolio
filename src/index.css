@@ -2,6 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+#web .web-tech-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.10);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.dark #web .web-tech-tag {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
 html[dir="rtl"] {
   direction: rtl;
   text-align: right;

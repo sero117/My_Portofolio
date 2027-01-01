@@ -294,7 +294,7 @@ export function WebSection({ language = 'en' }) {
 
                     <div className="flex flex-wrap gap-1.5">
                       {project.tech.map(t => (
-                        <span key={t} className={`tag-${project.accentColor} text-[11px]`}>{t}</span>
+                        <span key={t} className="web-tech-tag text-[11px]">{t}</span>
                       ))}
                     </div>
 
