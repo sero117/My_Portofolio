@@ -263,11 +263,11 @@ export function WebSection({ language = 'en' }) {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <div className="section-label bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/20 text-violet-600 dark:text-violet-400 mb-4">
+          <div className="section-label bg-[#7c5a22]/10 border border-[#b49356]/25 text-[#7c5a22] dark:text-[#d2b66f] mb-4">
             <Globe className="w-3.5 h-3.5" />
             <span>{ar ? 'تطوير الويب' : 'Web Development'}</span>
           </div>
-          <h2 className="section-header text-gradient-violet mb-4">{ar ? 'مشاريع الويب' : 'Web Projects'}</h2>
+          <h2 className="section-header mb-4">{ar ? 'مشاريع الويب' : 'Web Projects'}</h2>
           <p className="max-w-2xl mx-auto text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             {ar
               ? 'بناء تطبيقات ويب قابلة للتوسع وعالية الأداء باستخدام تقنيات Angular و.NET، من الواجهات الحديثة إلى الأنظمة المتكاملة.'

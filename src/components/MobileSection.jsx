@@ -180,8 +180,8 @@ const projects = [
     subtitle: 'Educational Management — Flutter Frontend',
     subtitleAr: 'نظام إدارة تعليمية — واجهة Flutter',
     github: null,
-    gradient: 'bg-gradient-to-br from-violet-500 to-indigo-600',
-    accentColor: 'violet',
+    gradient: 'bg-gradient-to-br from-emerald-500 to-teal-600',
+    accentColor: 'emerald',
     images: SCHOOL_IMAGES,
     phoneIcon: '🎓',
     features: [
@@ -198,7 +198,6 @@ const projects = [
 
 const iconTextColor = {
   emerald: 'text-emerald-600 dark:text-emerald-400',
-  violet:  'text-violet-600 dark:text-violet-400',
 }
 
 // ── Section ────────────────────────────────────────────────────────────────────

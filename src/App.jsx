@@ -63,14 +63,14 @@ export default function App() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: 'easeOut' }}
-                className={`text-center ${ar ? 'lg:text-right' : 'lg:text-left'}`}
+                className={`w-full ${ar ? 'rtl-hero text-right lg:text-right' : 'text-center lg:text-left'}`}
               >
                 {/* Name */}
                 <motion.h1
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.8 }}
-                  className="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.05] mb-3"
+                  className={`rtl-hero-name w-full text-5xl sm:text-6xl md:text-7xl font-black leading-[1.05] mb-3 ${ar ? 'text-right' : 'text-center lg:text-left'}`}
                 >
                   <span className="text-[#171710] dark:text-[#f5f2ea]">
                     Sarah Salem
@@ -82,7 +82,7 @@ export default function App() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.7 }}
-                  className="text-base sm:text-lg font-mono text-[#7c5a22] dark:text-[#d8b66f] mb-5"
+                  className={`rtl-hero-title w-full text-base sm:text-lg font-mono text-[#7c5a22] dark:text-[#d8b66f] mb-5 ${ar ? 'text-right' : 'text-center lg:text-left'}`}
                 >
                   {ar ? 'مطورة واجهات أمامية وتطبيقات موبايل' : 'Frontend Developer & Mobile Developer'}
                 </motion.div>
@@ -92,7 +92,7 @@ export default function App() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.7 }}
-                  className={`text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-4 ${ar ? 'lg:text-right' : 'lg:text-left'}`}
+                  className={`rtl-hero-description text-base sm:text-lg max-w-xl leading-relaxed mb-4 ${ar ? 'w-full ml-auto text-right' : 'mx-auto lg:mx-0 lg:text-left text-center'}`}
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   {ar
@@ -105,7 +105,7 @@ export default function App() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5, duration: 0.6 }}
-                  className={`flex items-center gap-2 text-sm justify-center mb-8 ${ar ? 'lg:justify-end' : 'lg:justify-start'}`}
+                  className={`rtl-hero-location flex items-center gap-2 text-sm mb-8 ${ar ? 'w-full justify-end text-right' : 'justify-center lg:justify-start text-center lg:text-left'}`}
                   style={{ color: 'var(--text-muted)' }}
                 >
                   <MapPin className="w-4 h-4 text-[#8a6529] flex-shrink-0" />
@@ -117,7 +117,7 @@ export default function App() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.55, duration: 0.6 }}
-                  className={`flex flex-col sm:flex-row gap-4 justify-center mb-10 ${ar ? 'lg:justify-end' : 'lg:justify-start'}`}
+                  className={`rtl-hero-actions flex flex-col sm:flex-row gap-4 mb-10 ${ar ? 'w-full justify-end' : 'justify-center lg:justify-start'}`}
                 >
                   <a href="#mobile" className="btn-primary text-center justify-center">
                     <Eye className="w-4 h-4" />
@@ -139,7 +139,7 @@ export default function App() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.65, duration: 0.7 }}
-                  className={`flex gap-6 sm:gap-8 justify-center ${ar ? 'lg:justify-end' : 'lg:justify-start'}`}
+                  className={`rtl-hero-stats flex gap-6 sm:gap-8 ${ar ? 'w-full justify-end text-right' : 'justify-center lg:justify-start text-center lg:text-left'}`}
                 >
                   {stats.map((stat, i) => (
                     <motion.div
@@ -147,7 +147,7 @@ export default function App() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.7 + i * 0.1 }}
-                      className={`text-center ${ar ? 'lg:text-right' : 'lg:text-left'}`}
+                      className={ar ? 'text-right' : 'text-center lg:text-left'}
                     >
                       <div className="text-2xl sm:text-3xl font-black text-gradient-violet leading-none mb-1">
                         {stat.value}

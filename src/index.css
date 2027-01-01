@@ -17,6 +17,32 @@ html[dir="rtl"] .text-center {
   text-align: center;
 }
 
+html[dir="rtl"] .rtl-hero-name,
+html[dir="rtl"] .rtl-hero-title,
+html[dir="rtl"] .rtl-hero-description {
+  text-align: right !important;
+  margin-right: 0;
+  margin-left: auto;
+}
+
+html[dir="rtl"] .rtl-hero-location {
+  direction: rtl;
+  justify-content: flex-start !important;
+  text-align: right !important;
+}
+
+html[dir="rtl"] .rtl-hero-actions {
+  direction: rtl;
+  justify-content: flex-start !important;
+  align-items: center;
+}
+
+html[dir="rtl"] .rtl-hero-stats {
+  direction: rtl;
+  justify-content: flex-start !important;
+  text-align: right !important;
+}
+
 /* ── CSS Variables ── */
 :root {
   --bg-primary:   #f4f3ef;

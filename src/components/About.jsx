@@ -7,35 +7,29 @@ import {
 const skillCategories = [
   {
     label: 'Mobile Development',
-    color: 'emerald',
+    color: 'gold',
     icon: Smartphone,
     skills: ['Flutter', 'Dart', 'GetX', 'Provider', 'REST APIs', 'Socket.io', 'Google Maps', 'Dio'],
   },
   {
     label: 'Web Development',
-    color: 'violet',
+    color: 'gold',
     icon: Globe,
     skills: ['Angular', '.NET', 'TypeScript', 'HTML5 / CSS3', 'Tailwind CSS', 'REST APIs'],
   },
   {
     label: 'AI & Dev Tools',
-    color: 'cyan',
+    color: 'gold',
     icon: Cpu,
     skills: ['Claude AI', 'Gemini', 'GitHub Copilot', 'Blackbox AI', 'Git', 'Vite', 'VS Code'],
   },
 ]
 
 const iconColor = {
-  emerald: 'text-emerald-600 dark:text-emerald-400',
-  violet:  'text-violet-600 dark:text-violet-400',
-  amber:   'text-amber-600 dark:text-amber-400',
-  cyan:    'text-cyan-600 dark:text-cyan-400',
+  gold: 'text-[#7c5a22] dark:text-[#d2b66f]',
 }
 const iconBg = {
-  emerald: 'bg-emerald-50 dark:bg-emerald-500/10',
-  violet:  'bg-violet-50 dark:bg-violet-500/10',
-  amber:   'bg-amber-50 dark:bg-amber-500/10',
-  cyan:    'bg-cyan-50 dark:bg-cyan-500/10',
+  gold: 'bg-[#7c5a22]/10 dark:bg-[#d2b66f]/10',
 }
 
 const fade = (delay = 0) => ({
@@ -50,18 +44,18 @@ export function About({ language = 'en' }) {
   return (
     <section id="about" className="py-32 px-4 relative overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-[#060d1f] dark:via-[#0b1225] dark:to-[#060d1f] -z-10" />
+      <div className="absolute inset-0 bg-[#f4f3ef] dark:bg-[#11100d] -z-10" />
       <div className="absolute inset-0 bg-grid-pattern opacity-50 -z-10" />
       <div className="absolute top-20 right-0 w-96 h-96 bg-[#b49356]/8 rounded-full blur-[120px] -z-10" />
 
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div {...fade()} className="text-center mb-16">
-          <div className="section-label bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/20 text-violet-600 dark:text-violet-400 mb-4">
+          <div className="section-label bg-[#7c5a22]/10 border border-[#b49356]/25 text-[#7c5a22] dark:text-[#d2b66f] mb-4">
             <Code2 className="w-3.5 h-3.5" />
             <span>{ar ? 'من أنا' : 'Who I Am'}</span>
           </div>
-          <h2 className="section-header text-gradient-violet mb-5">{ar ? 'نبذة عني' : 'About Me'}</h2>
+          <h2 className="section-header mb-5">{ar ? 'نبذة عني' : 'About Me'}</h2>
           <p className="text-lg max-w-2xl mx-auto leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             {ar
               ? 'مطورة واجهات أمامية وتطبيقات موبايل، أصمم واجهات أنيقة وتطبيقات ويب متجاوبة وتجارب موبايل متكاملة.'
@@ -89,9 +83,9 @@ export function About({ language = 'en' }) {
                     <span className="text-white font-black text-[10px]">S</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
-                  style={{ background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.25)', color: '#34d399' }}>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#7c5a22] dark:text-[#d2b66f]"
+                  style={{ background: 'rgba(124,90,34,0.08)', border: '1px solid rgba(180,147,86,0.30)' }}>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9a742e] animate-pulse" />
                   {ar ? 'متاحة للعمل' : 'Open to Work'}
                 </div>
               </div>
@@ -119,7 +113,7 @@ export function About({ language = 'en' }) {
               {(ar
                 ? ['حل المشكلات', 'كود نظيف', 'تعلم سريع', 'روح فريق', 'اهتمام بالتفاصيل']
                 : ['Problem Solver', 'Clean Code Advocate', 'Fast Learner', 'Team Player', 'Detail-Oriented']).map(t => (
-                <span key={t} className="flex items-center gap-1.5 tag-violet text-xs">
+                <span key={t} className="flex items-center gap-1.5 tag-gold text-xs">
                   <CheckCircle2 className="w-3 h-3" /> {t}
                 </span>
               ))}
@@ -131,17 +125,17 @@ export function About({ language = 'en' }) {
             {/* Languages */}
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <Languages className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                <Languages className="w-4 h-4 text-[#7c5a22] dark:text-[#d2b66f]" />
                 <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{ar ? 'اللغات' : 'Languages'}</span>
               </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{ar ? 'العربية' : 'Arabic'}</span>
-                  <span className="tag-emerald">{ar ? 'لغة أم' : 'Native'}</span>
+                  <span className="tag-gold">{ar ? 'لغة أم' : 'Native'}</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{ar ? 'الإنجليزية' : 'English'}</span>
-                  <span className="tag-cyan">{ar ? 'احترافي' : 'Professional'}</span>
+                  <span className="tag-gold">{ar ? 'احترافي' : 'Professional'}</span>
                 </div>
               </div>
             </div>
@@ -151,20 +145,20 @@ export function About({ language = 'en' }) {
             {/* Availability */}
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <MapPin className="w-4 h-4 text-violet-600 dark:text-violet-400" />
+                <MapPin className="w-4 h-4 text-[#7c5a22] dark:text-[#d2b66f]" />
                 <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{ar ? 'التوفر' : 'Availability'}</span>
               </div>
               <div className="space-y-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9a742e]" />
                   {ar ? 'عن بعد أو حضوري' : 'Remote or On-site'}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9a742e]" />
                   {ar ? 'مستعدة للانتقال' : 'Open to Relocation'}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-violet-500" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#b49356]" />
                   {ar ? 'فرص عمل متنوعة' : 'Job Opportunities'}
                 </div>
               </div>
@@ -175,11 +169,11 @@ export function About({ language = 'en' }) {
         {/* Education & Certification */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <motion.div {...fade(0.3)} className="card-glow p-7 rounded-2xl flex items-start gap-5">
-            <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-violet-500 to-fuchsia-600 rounded-xl flex items-center justify-center shadow-lg shadow-violet-500/25">
+            <div className="flex-shrink-0 w-12 h-12 bg-[#7c5a22] rounded-xl flex items-center justify-center shadow-lg shadow-[#7c5a22]/20">
               <GraduationCap className="w-6 h-6 text-white" />
             </div>
             <div>
-              <div className="text-xs font-semibold tracking-widest uppercase mb-1 text-violet-600 dark:text-violet-400">{ar ? 'التعليم' : 'Education'}</div>
+              <div className="text-xs font-semibold tracking-widest uppercase mb-1 text-[#7c5a22] dark:text-[#d2b66f]">{ar ? 'التعليم' : 'Education'}</div>
               <h3 className="text-lg font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>{ar ? 'جامعة القلمون' : 'University of Kalamoon'}</h3>
               <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{ar ? 'بكالوريوس هندسة تقنية المعلومات' : 'B.Sc. Information Technology Engineering'}</p>
               <p className="text-xs mt-1.5" style={{ color: 'var(--text-muted)' }}>{ar ? 'أساس قوي في هندسة البرمجيات والخوارزميات وتصميم الأنظمة' : 'Strong foundation in software architecture, algorithms, and systems design'}</p>
@@ -187,11 +181,11 @@ export function About({ language = 'en' }) {
           </motion.div>
 
           <motion.div {...fade(0.4)} className="card-glow p-7 rounded-2xl flex items-start gap-5">
-            <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-amber-500/25">
+            <div className="flex-shrink-0 w-12 h-12 bg-[#9a742e] rounded-xl flex items-center justify-center shadow-lg shadow-[#9a742e]/20">
               <Award className="w-6 h-6 text-white" />
             </div>
             <div>
-              <div className="text-xs font-semibold tracking-widest uppercase mb-1 text-amber-600 dark:text-amber-400">{ar ? 'التخصص' : 'Specialization'}</div>
+              <div className="text-xs font-semibold tracking-widest uppercase mb-1 text-[#7c5a22] dark:text-[#d2b66f]">{ar ? 'التخصص' : 'Specialization'}</div>
               <h3 className="text-lg font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>{ar ? 'تطوير الموبايل والواجهات الأمامية' : 'Mobile & Frontend Development'}</h3>
               <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Flutter · Angular · TypeScript</p>
               <p className="text-xs mt-1.5" style={{ color: 'var(--text-muted)' }}>{ar ? 'تركيز على واجهات متجاوبة وتجارب مستخدم مصقولة' : 'Focused on responsive interfaces and polished user experiences'}</p>
