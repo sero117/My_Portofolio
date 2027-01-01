@@ -38,9 +38,9 @@ function BrowserSlider({ images, accentClass, url }) {
       {/* Browser chrome */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-200 dark:bg-[#131c2e] border-b border-slate-300 dark:border-white/[0.07]">
         <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
-          <div className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#71501f]/70" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#b49356]/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#7c5a22]/80" />
         </div>
         <div className="flex-1 mx-3">
           <div className={`h-5 rounded-md ${accentClass} flex items-center px-2.5 gap-1.5 opacity-70`}>
@@ -120,9 +120,9 @@ function BrowserMockup({ accentClass, children }) {
     <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl bg-slate-100 dark:bg-[#0d1321]">
       <div className="flex items-center gap-2 px-4 py-3 bg-slate-200 dark:bg-[#131c2e] border-b border-slate-300 dark:border-white/[0.07]">
         <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
-          <div className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#71501f]/70" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#b49356]/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#7c5a22]/80" />
         </div>
         <div className="flex-1 mx-3">
           <div className={`h-5 rounded-md ${accentClass} flex items-center justify-center opacity-60`}>
@@ -156,7 +156,7 @@ const projects = [
     subtitle: 'Human Resources Management',
     subtitleAr: 'نظام إدارة الموارد البشرية',
     website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/kawader',
-    github: 'https://github.com/sero117',
+    github: 'https://github.com/sero117/Kawader_Web.git',
     accentColor: 'gold',
     browserClass: 'bg-[#9a742e]/70 dark:bg-[#9a742e]/40',
     browserUrl: 'kawader',

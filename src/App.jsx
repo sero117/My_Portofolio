@@ -124,7 +124,7 @@ export default function App() {
                     {ar ? 'شاهد أعمالي' : 'View My Work'}
                   </a>
                   <a
-                    href="https://drive.google.com/file/d/104L4RxsPFV1uhMGjx5lquWZbtVtUJOgh/view?usp=sharing"
+                    href="https://drive.google.com/file/d/17czEIi5UfDrAyGaSThtYQttc1gmWDFfc/view?usp=sharing"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-outline text-center justify-center"

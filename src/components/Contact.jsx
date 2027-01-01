@@ -166,7 +166,7 @@ export function Contact({ language = 'en' }) {
 
           {/* CV Download */}
           <motion.a {...fade(0.3)}
-            href="https://drive.google.com/file/d/104L4RxsPFV1uhMGjx5lquWZbtVtUJOgh/view?usp=sharing"
+            href="https://drive.google.com/file/d/17czEIi5UfDrAyGaSThtYQttc1gmWDFfc/view?usp=sharing"
             target="_blank" rel="noopener noreferrer"
             className="relative rounded-2xl p-5 flex items-center gap-4 group overflow-hidden border border-amber-200 dark:border-amber-500/25 bg-amber-50/60 dark:bg-amber-500/5 hover:border-amber-400 dark:hover:border-amber-500/50 transition-all"
           >
