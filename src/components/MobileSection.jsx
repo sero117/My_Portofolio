@@ -179,7 +179,7 @@ const projects = [
     titleAr: 'مدرسة إسلامية',
     subtitle: 'Educational Management — Flutter Frontend',
     subtitleAr: 'نظام إدارة تعليمية — واجهة Flutter',
-    github: null,
+    github: 'https://github.com/sero117/sharia-school.git',
     gradient: 'bg-gradient-to-br from-emerald-500 to-teal-600',
     accentColor: 'emerald',
     images: SCHOOL_IMAGES,

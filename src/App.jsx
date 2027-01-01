@@ -217,7 +217,7 @@ export default function App() {
                   <div className="grid grid-cols-2 gap-2">
                     {[
                       { icon: '📱', label: ar ? 'الموبايل' : 'Mobile', sub: ar ? 'تطبيقان' : '2 Apps',  href: '#mobile', bg: 'rgba(52,211,153,0.12)',  border: 'rgba(52,211,153,0.25)'  },
-                      { icon: '🌐', label: ar ? 'الويب' : 'Web',    sub: ar ? 'ثلاثة مواقع' : '3 Sites', href: '#web',    bg: 'rgba(205,170,102,0.12)', border: 'rgba(205,170,102,0.25)'  },
+                      { icon: '🌐', label: ar ? 'الويب' : 'Web',    sub: ar ? 'مشروعان' : '2 Sites', href: '#web',    bg: 'rgba(205,170,102,0.12)', border: 'rgba(205,170,102,0.25)'  },
                     ].map(s => (
                       <a key={s.label} href={s.href}
                         className="flex flex-col items-center gap-0.5 py-2.5 rounded-xl text-center transition-opacity hover:opacity-80"

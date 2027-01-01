@@ -174,14 +174,14 @@ const projects = [
   },
   {
     id: 'school',
-    title: 'School & Parents Platform',
-    titleAr: 'منصة المدرسة وأولياء الأمور',
+    title: 'School Platform',
+    titleAr: 'منصة المدرسة',
     subtitle: 'School Management Platform',
     subtitleAr: 'منصة إدارة مدرسية',
-    website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/school',
-    github: 'https://github.com/sero117',
-    accentColor: 'gold',
-    browserClass: 'bg-[#9a742e]/70 dark:bg-[#9a742e]/40',
+    website: null,
+    github: 'https://github.com/wesamkhateeb98-creator/school-web.git',
+    accentColor: 'emerald',
+    browserClass: 'bg-emerald-500/70 dark:bg-emerald-500/40',
     browserUrl: 'school-parents-platform',
     images: SCHOOL_IMAGES,
     icon: '🎓',
@@ -195,33 +195,11 @@ const projects = [
     description: 'A school platform that keeps parents informed and manages student entry, grades, promotion decisions, and publication safely.',
     descriptionAr: 'منصة مدرسية تتيح لأولياء الأمور متابعة أبنائهم وتدير تسجيل الطلاب والدرجات وقرارات الترقية والنشر بشكل آمن.',
   },
-  {
-    id: 'wassilni',
-    title: 'Wassilni',
-    titleAr: 'وصلني',
-    subtitle: 'Public Transport Application',
-    subtitleAr: 'تطبيق النقل العام',
-    website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/wassilni',
-    github: 'https://github.com/sero117',
-    accentColor: 'gold',
-    browserClass: 'bg-[#9a742e]/70 dark:bg-[#9a742e]/40',
-    browserUrl: 'wassilni',
-    images: WASELNI_IMAGES,
-    icon: '🚌',
-    features: [
-      { icon: Home,     label: 'Angular',        desc: 'Web admin interface'   },
-      { icon: Layout,   label: '.NET',           desc: 'Secure backend APIs'   },
-      { icon: Database, label: 'SQL Server',     desc: 'Trips and route data'  },
-      { icon: Palette,  label: 'Flutter',        desc: 'Cross-platform mobile' },
-    ],
-    tech: ['Flutter', 'Angular', '.NET', 'SQL Server', 'Real-time'],
-    description: 'A public transport app that helps citizens track buses, view routes and locations, and receive accurate trip updates.',
-    descriptionAr: 'تطبيق نقل عام يساعد المستخدمين على تتبع الحافلات وعرض المسارات والمواقع والحصول على تحديثات الرحلات بدقة.',
-  },
 ]
 
 const iconTextColor = {
-  gold: 'text-[#7c5a22] dark:text-[#d2b66f]',
+  gold: 'text-emerald-600 dark:text-emerald-400',
+  emerald: 'text-emerald-600 dark:text-emerald-400',
 }
 
 // ── Section ────────────────────────────────────────────────────────────────────
@@ -326,11 +304,13 @@ export function WebSection({ language = 'en' }) {
                         <Github className="w-4 h-4" />
                         {ar ? 'الكود المصدري' : 'Source Code'}
                       </a>
-                      <a href={project.website} target="_blank" rel="noopener noreferrer"
-                        className="btn-primary py-2.5 text-sm flex-1 justify-center">
-                        <ExternalLink className="w-4 h-4" />
-                        {ar ? 'الموقع المباشر' : 'Live Site'}
-                      </a>
+                      {project.website && (
+                        <a href={project.website} target="_blank" rel="noopener noreferrer"
+                          className="btn-primary py-2.5 text-sm flex-1 justify-center">
+                          <ExternalLink className="w-4 h-4" />
+                          {ar ? 'الموقع المباشر' : 'Live Site'}
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>

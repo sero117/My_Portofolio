@@ -309,7 +309,6 @@ export function Hero3D({ language = 'en' }) {
                             { label: 'A Angular',  color: '#d2b66f' },
                             { label: '🟦 Dart',     color: '#93c5fd' },
                             { label: 'TS',          color: '#67e8f9' },
-                            { label: 'NET',        color: '#d2b66f' },
                           ].map((sk, i) => (
                             <motion.span
                               key={sk.label}
@@ -330,7 +329,7 @@ export function Hero3D({ language = 'en' }) {
                         <div className="grid grid-cols-2 gap-1 flex-1">
                           {[
                             { icon: '📱', label: ar ? 'الموبايل' : 'Mobile', sub: ar ? 'تطبيقان' : '2 Apps',  href: '#mobile', c: 'rgba(205,170,102,0.12)', b: 'rgba(205,170,102,0.25)' },
-                            { icon: '🌐', label: ar ? 'الويب' : 'Web',    sub: ar ? 'ثلاثة مواقع' : '3 Sites', href: '#web',    c: 'rgba(205,170,102,0.12)', b: 'rgba(205,170,102,0.25)' },
+                            { icon: '🌐', label: ar ? 'الويب' : 'Web',    sub: ar ? 'مشروعان' : '2 Sites', href: '#web',    c: 'rgba(205,170,102,0.12)', b: 'rgba(205,170,102,0.25)' },
                           ].map((sec, i) => (
                             <motion.a
                               key={sec.label}
@@ -379,10 +378,14 @@ export function Hero3D({ language = 'en' }) {
           </div>
 
           {/* ── Hinge ─────────────────────────────────────────────────────── */}
-          <div className="h-[3px] bg-gradient-to-r from-[#211c13] via-[#a68a52] to-[#211c13]" />
+          <div className="h-[3px] bg-gradient-to-r from-[#4a402d] via-[#d2b66f] to-[#4a402d]" />
 
           {/* ── Base ──────────────────────────────────────────────────────── */}
-          <div className="bg-gradient-to-b from-[#4a402d] to-[#292318] rounded-b-2xl border border-t-0 border-[#d0b47a]/20 shadow-2xl px-3 pt-2.5 pb-3">
+          <div
+            onDoubleClick={() => setIsOpen(true)}
+            title={ar ? 'انقر مرتين على لوحة المفاتيح لفتح المحتوى' : 'Double-click the keyboard to open content'}
+            className="bg-gradient-to-b from-[#4a402d] to-[#292318] rounded-b-2xl border border-t-0 border-[#d0b47a]/20 shadow-2xl px-3 pt-2.5 pb-3"
+          >
 
             <div className="space-y-1 mb-2">
               {/* Main key rows */}

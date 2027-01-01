@@ -15,7 +15,7 @@ const skillCategories = [
     label: 'Web Development',
     color: 'gold',
     icon: Globe,
-    skills: ['Angular', '.NET', 'TypeScript', 'HTML5 / CSS3', 'Tailwind CSS', 'REST APIs'],
+    skills: ['Angular', 'TypeScript', 'HTML5 / CSS3', 'Tailwind CSS', 'REST APIs'],
   },
   {
     label: 'AI & Dev Tools',
