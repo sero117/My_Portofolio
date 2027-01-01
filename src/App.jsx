@@ -73,7 +73,7 @@ export default function App() {
                   className={`rtl-hero-name w-full text-5xl sm:text-6xl md:text-7xl font-black leading-[1.05] mb-3 ${ar ? 'text-right' : 'text-center lg:text-left'}`}
                 >
                   <span className="text-[#171710] dark:text-[#f5f2ea]">
-                    Sarah Salem
+                    {ar ? 'ساره سالم' : 'Sarah Salem'}
                   </span>
                 </motion.h1>
 

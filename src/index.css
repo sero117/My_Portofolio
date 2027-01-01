@@ -63,6 +63,10 @@ html[dir="rtl"] .rtl-hero-stats {
   text-align: right !important;
 }
 
+.dark #hero h1 span {
+  color: #f5f2ea !important;
+}
+
 /* ── CSS Variables ── */
 :root {
   --bg-primary:   #f4f3ef;

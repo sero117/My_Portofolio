@@ -38,9 +38,9 @@ function BrowserSlider({ images, accentClass, url }) {
       {/* Browser chrome */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-200 dark:bg-[#131c2e] border-b border-slate-300 dark:border-white/[0.07]">
         <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#71501f]/70" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#b49356]/80" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#7c5a22]/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-teal-500/80" />
         </div>
         <div className="flex-1 mx-3">
           <div className={`h-5 rounded-md ${accentClass} flex items-center px-2.5 gap-1.5 opacity-70`}>
@@ -105,7 +105,7 @@ function BrowserSlider({ images, accentClass, url }) {
       <div className="h-[2px] bg-slate-200 dark:bg-white/5">
         <motion.div
           className={`h-full ${accentClass.replace('bg-', 'bg-').replace('/20', '').replace('dark:', '')}`}
-          style={{ background: 'linear-gradient(to right, #7c3aed, #a855f7)' }}
+          style={{ background: 'linear-gradient(to right, #059669, #10b981)' }}
           animate={{ width: `${((current + 1) / total) * 100}%` }}
           transition={{ duration: 0.3 }}
         />
@@ -120,9 +120,9 @@ function BrowserMockup({ accentClass, children }) {
     <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl bg-slate-100 dark:bg-[#0d1321]">
       <div className="flex items-center gap-2 px-4 py-3 bg-slate-200 dark:bg-[#131c2e] border-b border-slate-300 dark:border-white/[0.07]">
         <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#71501f]/70" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#b49356]/80" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#7c5a22]/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-teal-500/80" />
         </div>
         <div className="flex-1 mx-3">
           <div className={`h-5 rounded-md ${accentClass} flex items-center justify-center opacity-60`}>
@@ -138,15 +138,19 @@ function BrowserMockup({ accentClass, children }) {
 }
 
 // ── Project data ───────────────────────────────────────────────────────────────
-const SCHOOL_IMAGES = Array.from(
-  { length: 12 },
-  (_, i) => `${BASE}images/school-${i + 1}.jpg`,
-)
+const SCHOOL_IMAGES = [
+  `${BASE}images/login_web-1.png`,
+  `${BASE}images/dashboard_web-2.png`,
+  `${BASE}images/dash_3.png`,
+  ...Array.from({ length: 13 }, (_, i) => `${BASE}images/dash-${i + 4}.png`),
+]
 
-const WASELNI_IMAGES = Array.from(
-  { length: 12 },
-  (_, i) => `${BASE}images/Waselni-${i + 1}.jpg`,
-)
+const KAWADER_IMAGES = [
+  ...Array.from({ length: 6 }, (_, i) => `${BASE}images/kawaderweb-${i + 1}.png`),
+  `${BASE}images/awaderweb-7.png`,
+  `${BASE}images/waderweb-8.png`,
+  ...Array.from({ length: 7 }, (_, i) => `${BASE}images/kawaderweb-${i + 9}.png`),
+]
 
 const projects = [
   {
@@ -157,10 +161,10 @@ const projects = [
     subtitleAr: 'نظام إدارة الموارد البشرية',
     website: 'https://axiora-website.wesam-khateeb98.workers.dev/en/projects/kawader',
     github: 'https://github.com/sero117/Kawader_Web.git',
-    accentColor: 'gold',
-    browserClass: 'bg-[#9a742e]/70 dark:bg-[#9a742e]/40',
+    accentColor: 'emerald',
+    browserClass: 'bg-emerald-500/70 dark:bg-emerald-500/40',
     browserUrl: 'kawader',
-    images: SCHOOL_IMAGES,
+    images: KAWADER_IMAGES,
     icon: '👥',
     features: [
       { icon: Globe,        label: 'Angular',             desc: 'Web management interface' },
@@ -174,7 +178,7 @@ const projects = [
   },
   {
     id: 'school',
-    title: 'School Platform',
+    title: 'School',
     titleAr: 'منصة المدرسة',
     subtitle: 'School Management Platform',
     subtitleAr: 'منصة إدارة مدرسية',
@@ -241,7 +245,7 @@ export function WebSection({ language = 'en' }) {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <div className="section-label bg-[#7c5a22]/10 border border-[#b49356]/25 text-[#7c5a22] dark:text-[#d2b66f] mb-4">
+          <div className="section-label bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 mb-4">
             <Globe className="w-3.5 h-3.5" />
             <span>{ar ? 'تطوير الويب' : 'Web Development'}</span>
           </div>

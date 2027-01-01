@@ -175,8 +175,8 @@ const projects = [
   },
   {
     id: 'islamic-school',
-    title: 'Islamic School',
-    titleAr: 'مدرسة إسلامية',
+    title: 'School',
+    titleAr: 'مدرسة',
     subtitle: 'Educational Management — Flutter Frontend',
     subtitleAr: 'نظام إدارة تعليمية — واجهة Flutter',
     github: 'https://github.com/sero117/sharia-school.git',
